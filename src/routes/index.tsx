@@ -145,11 +145,11 @@ function Index() {
 
         <section id="contact" className="px-6 pb-24">
           <div className="mx-auto max-w-4xl rounded-3xl bg-primary px-5 py-14 text-center text-primary-foreground sm:px-8">
+            <img src={logo.url} alt="" className="mx-auto mb-6 h-16 w-auto brightness-0 invert" />
             <h2 className="text-3xl font-semibold md:text-4xl">Let's find your first time-saver</h2>
             <p className="mx-auto mt-4 max-w-xl opacity-90">
               A free 30-minute chat — in person anywhere around the Valley, or by video call. No technical knowledge needed, and no obligation — just ideas you can use.
             </p>
-            <img src={logo.url} alt="" className="mx-auto mb-8 h-16 w-auto brightness-0 invert" />
             <ContactForm />
           </div>
         </section>

@@ -13,10 +13,11 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const submit = useServerFn(submitContact);
-  const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<ContactInput>({
+  const { register, handleSubmit, watch, setValue, clearErrors, formState: { errors, isSubmitting } } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", businessName: "", businessType: "", email: "", phone: "", meetingType: "in-person", message: "", website: "" },
+    defaultValues: { name: "", businessName: "", businessType: "", email: "", phone: "", meetingType: "in-person", address: "", message: "", website: "" },
   });
+  const meetingType = watch("meetingType");
 
   if (sent) return (
     <div role="status" className="mx-auto mt-10 max-w-xl py-10 text-center">
@@ -67,12 +68,16 @@ export function ContactForm() {
           <legend className="mb-2 text-sm font-bold">How would you like to meet?</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {([
-              ["in-person", "In person in the Valley", MapPin],
+              ["in-person", "In person", MapPin],
               ["video", "Video call", Video],
             ] as const).map(([value, label, Icon]) => {
-              const selected = watch("meetingType") === value;
+              const selected = meetingType === value;
               return (
-                <button key={value} type="button" aria-pressed={selected} onClick={() => setValue("meetingType", value)} className={`flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-md border-2 px-4 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary-foreground bg-card text-card-foreground shadow-lg ring-2 ring-primary-foreground/60 hover:bg-card/90" : "border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"}`}>
+                <button key={value} type="button" aria-pressed={selected} onClick={() => {
+                  setValue("meetingType", value);
+                  clearErrors("address");
+                  if (value === "video") setValue("address", "");
+                }} className={`flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-md border-2 px-4 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary-foreground bg-card text-card-foreground shadow-lg ring-2 ring-primary-foreground/60 hover:bg-card/90" : "border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"}`}>
                   <Icon className="size-4 shrink-0" /> {label}
                   {selected && <span className="ml-auto inline-flex items-center gap-1 text-xs font-black uppercase tracking-wide"><CheckCircle2 className="size-4" />Selected</span>}
                 </button>
@@ -80,6 +85,13 @@ export function ContactForm() {
             })}
           </div>
         </fieldset>
+        {meetingType === "in-person" && (
+          <div>
+            <label htmlFor="contact-address" className="mb-2 block text-sm font-bold">Where would you like to meet?</label>
+            <Input id="contact-address" {...register("address")} type="text" autoComplete="street-address" maxLength={500} required placeholder="Business or meeting address" aria-invalid={Boolean(errors.address)} aria-describedby={errors.address ? "error-address" : undefined} className="h-11 bg-card text-card-foreground" />
+            {errors.address && <p id="error-address" role="alert" className="mt-1 text-sm">{errors.address.message}</p>}
+          </div>
+        )}
         <div>
           <label htmlFor="contact-message" className="mb-2 block text-sm font-bold">What would you like help with?</label>
           <Textarea id="contact-message" {...register("message")} required maxLength={3000} rows={5} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "error-message" : undefined} className="bg-card text-card-foreground" />

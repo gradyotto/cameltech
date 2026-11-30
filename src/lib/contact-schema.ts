@@ -8,8 +8,17 @@ export const contactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(255),
   phone: z.string().trim().max(40),
   meetingType: z.enum(["in-person", "video"]),
+  address: z.string().trim().max(500, "Please enter 500 characters or fewer."),
   message: z.string().trim().min(1, "Please tell us a little about what you need.").max(3000),
   website: z.string().max(0),
+}).superRefine((data, context) => {
+  if (data.meetingType === "in-person" && !data.address) {
+    context.addIssue({
+      code: "custom",
+      path: ["address"],
+      message: "Please enter the address where you'd like to meet.",
+    });
+  }
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

@@ -4,3 +4,6 @@
 - [x] Update the first of the three easy steps with the approved wording.
 - [x] Add a white logo, business details, and clearer meeting selection to the contact form.
 - [x] Verify validation, submission storage, and the finished preview.
+- [x] Place the white camel logo above the contact heading.
+- [x] Rename the in-person option and add a conditional meeting address.
+- [x] Verify address validation, submission storage, and the finished preview.

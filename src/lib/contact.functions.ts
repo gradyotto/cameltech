@@ -21,6 +21,7 @@ export const submitContact = createServerFn({ method: "POST" })
       email: data.email.toLowerCase(),
       phone: data.phone,
       meeting_type: data.meetingType,
+      address: data.address || null,
       message: data.message,
     });
     if (error) throw new Error("We couldn't save your message. Please try again.");

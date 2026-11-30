@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       contact_submissions: {
         Row: {
+          address: string | null
           business_name: string
           business_type: string | null
           created_at: string
@@ -28,6 +29,7 @@ export type Database = {
           phone: string
         }
         Insert: {
+          address?: string | null
           business_name: string
           business_type?: string | null
           created_at?: string
@@ -40,6 +42,7 @@ export type Database = {
           phone?: string
         }
         Update: {
+          address?: string | null
           business_name?: string
           business_type?: string | null
           created_at?: string
