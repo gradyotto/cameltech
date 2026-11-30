@@ -7,6 +7,7 @@ const DESC =
   "A Phoenix-based team helping small and growing businesses save hours every week by automating everyday tasks with AI — explained in plain language, no tech skills needed.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },
