@@ -7,3 +7,5 @@
 - [x] Place the white camel logo above the contact heading.
 - [x] Rename the in-person option and add a conditional meeting address.
 - [x] Verify address validation, submission storage, and the finished preview.
+- [x] Add /thank-you and redirect successful contact submissions there.
+- [x] Verify confirmation navigation and search exclusion.

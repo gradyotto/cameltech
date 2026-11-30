@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useServerFn } from "@tanstack/react-start";
+import { useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, Send, MapPin, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +11,7 @@ import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const navigate = useNavigate();
   const [error, setError] = useState("");
   const submit = useServerFn(submitContact);
   const { register, handleSubmit, watch, setValue, clearErrors, formState: { errors, isSubmitting } } = useForm<ContactInput>({
@@ -19,20 +20,12 @@ export function ContactForm() {
   });
   const meetingType = watch("meetingType");
 
-  if (sent) return (
-    <div role="status" className="mx-auto mt-10 max-w-xl py-10 text-center">
-      <CheckCircle2 className="mx-auto size-10" aria-hidden="true" />
-      <h3 className="mt-4 text-2xl font-semibold">Thanks for reaching out!</h3>
-      <p className="mt-3">Your message has been received. We look forward to talking with you.</p>
-    </div>
-  );
-
   return (
     <form className="mx-auto mt-10 max-w-xl space-y-5 text-left" onSubmit={handleSubmit(async (data) => {
       setError("");
       try {
         await submit({ data });
-        setSent(true);
+        await navigate({ to: "/thank-you" });
       } catch (failure) {
         setError(failure instanceof Error ? failure.message : "We couldn't save your message. Please try again.");
       }

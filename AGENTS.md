@@ -33,3 +33,4 @@ use the editor.
 - Contact submissions use a public POST server function with shared Zod validation and server-only inserts into an RLS-locked table; this accepts leads without exposing them to visitors.
 - Contact form emails are sent after the insert from src/lib/contact-email.server.ts; send failures are logged, never fail the submission, so leads are always kept.
 - Sitemap is router-derived (src/lib/sitemap.ts); every route must set staticData.sitemap so new pages make an explicit indexing decision.
+- Successful contact submissions navigate to a dedicated confirmation route that is noindex and excluded from the sitemap; this gives conversion tracking a distinct URL without indexing a receipt page.

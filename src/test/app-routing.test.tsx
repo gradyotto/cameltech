@@ -14,4 +14,10 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("matches the /thank-you confirmation page and excludes it from the sitemap", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes("/thank-you");
+    expect(matches.at(-1)?.routeId).toBe("/thank-you");
+    expect(router.routesById["/thank-you"].options.staticData?.sitemap).toBe(false);
+  });
 });
