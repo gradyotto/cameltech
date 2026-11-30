@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/arcadia_logo_blue.png.asset.json";
 
-const TITLE = "CamelTech — Friendly AI help for small businesses";
+const TITLE = "CamelTech — Friendly AI help for Phoenix small businesses";
 const DESC =
-  "We help small and growing businesses save hours every week by automating everyday tasks with AI — explained in plain language, no tech skills needed.";
+  "A Phoenix-based team helping small and growing businesses save hours every week by automating everyday tasks with AI — explained in plain language, no tech skills needed.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,12 +27,13 @@ const helps = [
 ];
 
 const steps = [
-  { n: "1", title: "A friendly chat", text: "Tell us how your days look. No jargon, no pressure — just a conversation about what slows you down." },
+  { n: "1", title: "A friendly chat", text: "Over coffee or at your shop, tell us how your days look. No jargon, no pressure — just a conversation about what slows you down." },
   { n: "2", title: "A clear, simple plan", text: "We suggest a few small wins, explain them in plain English, and give you an honest price up front." },
-  { n: "3", title: "We set it up with you", text: "We build it, test it, and show your team how it works. You stay in control the whole time." },
+  { n: "3", title: "We set it up with you", text: "We build it, test it, and show your team in person how it works. You stay in control the whole time." },
 ];
 
 const faqs = [
+  { q: "We're not in Phoenix — can we still work together?", a: "Absolutely! We love working face to face with Valley businesses, but we happily work with businesses anywhere over video calls and screen sharing." },
   { q: "Do I need to be good with technology?", a: "Not at all. If you can send an email, you're ready. We handle the technical side and teach you only what's useful." },
   { q: "Will AI replace my team?", a: "Our goal is the opposite: take the boring, repetitive tasks off your team's plate so they can focus on customers and the work they enjoy." },
   { q: "Is my business information safe?", a: "Yes. We use trusted tools, keep your data private, and walk you through exactly where your information goes." },
@@ -60,13 +61,13 @@ function Index() {
       <main id="top">
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-12 text-center md:pt-20">
           <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-accent-foreground">
-            👋 AI help for small businesses, made simple
+            🌵 Phoenix-based AI help for local small businesses
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">
             Spend less time on busywork, and more on what you love.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-            CamelTech is a friendly team that helps small and growing businesses put AI to work on everyday tasks. We explain everything in plain language and set it up alongside you.
+            CamelTech is a friendly Phoenix team that helps small and growing businesses put AI to work on everyday tasks. We come to you, explain everything in plain language and set it up right alongside you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#contact" className="rounded-full bg-primary px-7 py-3.5 font-bold text-primary-foreground shadow-md transition hover:opacity-90">
@@ -110,6 +111,21 @@ function Index() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-6xl px-6 pb-20">
+          <div className="grid items-center gap-10 rounded-3xl bg-accent p-10 md:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-semibold text-accent-foreground md:text-4xl">Your neighbors in Phoenix</h2>
+              <p className="mt-4 text-accent-foreground">
+                We're a local team, and we believe new technology is easier with a real person beside you. We'll visit your office, shop or kitchen table anywhere around the Valley, learn how you work, and set things up together.
+              </p>
+            </div>
+            <ul className="space-y-4 text-accent-foreground">
+              <li className="rounded-2xl bg-card p-5"><strong>🤝 Hands-on and in person</strong><br /><span className="text-sm text-muted-foreground">Face-to-face visits across Phoenix, Scottsdale, Tempe, Mesa and nearby.</span></li>
+              <li className="rounded-2xl bg-card p-5"><strong>🌎 Outside Phoenix? Still welcome</strong><br /><span className="text-sm text-muted-foreground">Not local? We'll gladly work with you over friendly video calls.</span></li>
+            </ul>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-4xl px-6 pb-20">
           <figure className="rounded-3xl bg-secondary p-10 text-center">
             <blockquote className="font-display text-2xl leading-snug text-secondary-foreground md:text-3xl">
@@ -139,7 +155,7 @@ function Index() {
           <div className="mx-auto max-w-4xl rounded-3xl bg-primary px-8 py-14 text-center text-primary-foreground">
             <h2 className="text-3xl font-semibold md:text-4xl">Let's find your first time-saver</h2>
             <p className="mx-auto mt-4 max-w-xl opacity-90">
-              A free 30-minute chat. No technical knowledge needed, and no obligation — just ideas you can use.
+              A free 30-minute chat — in person anywhere around the Valley, or by video call. No technical knowledge needed, and no obligation — just ideas you can use.
             </p>
             <a href="mailto:hello@cameltech.com" className="mt-8 inline-block rounded-full bg-background px-8 py-3.5 font-bold text-foreground transition hover:opacity-90">
               hello@cameltech.com
@@ -149,7 +165,7 @@ function Index() {
       </main>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} CamelTech · Friendly AI for small businesses
+        © {new Date().getFullYear()} CamelTech · Proudly based in Phoenix, AZ
       </footer>
     </div>
   );
