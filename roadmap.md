@@ -1,0 +1,2 @@
+- [x] Remove the example client testimonial.
+- [x] Add and verify a contact form that securely saves submissions.

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/arcadia_logo_blue.png.asset.json";
+import { ContactForm } from "@/components/contact-form";
 
 const TITLE = "CamelTech — Friendly AI help for Phoenix small businesses";
 const DESC =
@@ -126,15 +127,6 @@ function Index() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-4xl px-6 pb-20">
-          <figure className="rounded-3xl bg-secondary p-10 text-center">
-            <blockquote className="font-display text-2xl leading-snug text-secondary-foreground md:text-3xl">
-              “I was nervous about AI. They made it feel easy, and now I get my Friday afternoons back.”
-            </blockquote>
-            <figcaption className="mt-5 text-sm font-semibold text-muted-foreground">— Example client, local bakery owner</figcaption>
-          </figure>
-        </section>
-
         <section id="faq" className="mx-auto max-w-3xl px-6 pb-20">
           <h2 className="text-center text-3xl font-semibold md:text-4xl">Questions people often ask</h2>
           <div className="mt-10 space-y-4">
@@ -152,14 +144,12 @@ function Index() {
         </section>
 
         <section id="contact" className="px-6 pb-24">
-          <div className="mx-auto max-w-4xl rounded-3xl bg-primary px-8 py-14 text-center text-primary-foreground">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-primary px-5 py-14 text-center text-primary-foreground sm:px-8">
             <h2 className="text-3xl font-semibold md:text-4xl">Let's find your first time-saver</h2>
             <p className="mx-auto mt-4 max-w-xl opacity-90">
               A free 30-minute chat — in person anywhere around the Valley, or by video call. No technical knowledge needed, and no obligation — just ideas you can use.
             </p>
-            <a href="mailto:hello@cameltech.com" className="mt-8 inline-block rounded-full bg-background px-8 py-3.5 font-bold text-foreground transition hover:opacity-90">
-              hello@cameltech.com
-            </a>
+            <ContactForm />
           </div>
         </section>
       </main>

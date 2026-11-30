@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Logo: blue recolor of uploaded mountain PNG served as a Lovable asset (src/assets/*.asset.json); favicon is public/favicon.png. Why: keep binaries out of repo.
+- Contact submissions use a public POST server function with shared Zod validation and server-only inserts into an RLS-locked table; this accepts leads without exposing them to visitors.
