@@ -28,7 +28,7 @@ const helps = [
 ];
 
 const steps = [
-  { n: "1", title: "A friendly chat", text: "Over coffee or at your shop, tell us how your days look. No jargon, no pressure — just a conversation about what slows you down." },
+  { n: "1", title: "A friendly chat", text: "Over coffee, at your shop, or remote, tell us how your days look. No pressure to sign up, just a conversation about what tasks slow you down." },
   { n: "2", title: "A clear, simple plan", text: "We suggest a few small wins, explain them in plain English, and give you an honest price up front." },
   { n: "3", title: "We set it up with you", text: "We build it, test it, and show your team in person how it works. You stay in control the whole time." },
 ];
@@ -68,7 +68,7 @@ function Index() {
             Spend less time on busywork, and more on what you love.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-            CamelTech is a friendly Phoenix team that helps small and growing businesses put AI to work on everyday tasks. We come to you, explain everything in plain language and set it up right alongside you.
+            CamelTech is a friendly, Phoenix-based team that helps the Valley's small and growing businesses put AI to work on everyday tasks. We'll work with you in person (or remotely) to ensure the tools we build together actually solve your day-to-day problems.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#contact" className="rounded-full bg-primary px-7 py-3.5 font-bold text-primary-foreground shadow-md transition hover:opacity-90">
@@ -149,6 +149,7 @@ function Index() {
             <p className="mx-auto mt-4 max-w-xl opacity-90">
               A free 30-minute chat — in person anywhere around the Valley, or by video call. No technical knowledge needed, and no obligation — just ideas you can use.
             </p>
+            <img src={logo.url} alt="" className="mx-auto mb-8 h-16 w-auto brightness-0 invert" />
             <ContactForm />
           </div>
         </section>

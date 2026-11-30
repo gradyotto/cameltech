@@ -16,6 +16,8 @@ export const submitContact = createServerFn({ method: "POST" })
     const { error } = await supabaseAdmin.from("contact_submissions").insert({
       name: data.name,
       business_name: data.businessName,
+      business_type: data.businessType,
+      employee_count: data.employeeCount,
       email: data.email.toLowerCase(),
       phone: data.phone,
       meeting_type: data.meetingType,

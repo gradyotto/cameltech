@@ -1,6 +1,6 @@
 - [x] Remove the example client testimonial.
 - [x] Add and verify a contact form that securely saves submissions.
-- [ ] Apply the approved option 1 hero wording.
-- [ ] Update the first of the three easy steps with the approved wording.
-- [ ] Add a white logo, business details, and clearer meeting selection to the contact form.
-- [ ] Verify validation, submission storage, and the finished preview.
+- [x] Apply the approved option 1 hero wording.
+- [x] Update the first of the three easy steps with the approved wording.
+- [x] Add a white logo, business details, and clearer meeting selection to the contact form.
+- [x] Verify validation, submission storage, and the finished preview.

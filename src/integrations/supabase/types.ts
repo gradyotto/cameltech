@@ -17,8 +17,10 @@ export type Database = {
       contact_submissions: {
         Row: {
           business_name: string
+          business_type: string | null
           created_at: string
           email: string
+          employee_count: number | null
           id: string
           meeting_type: string
           message: string
@@ -27,8 +29,10 @@ export type Database = {
         }
         Insert: {
           business_name: string
+          business_type?: string | null
           created_at?: string
           email: string
+          employee_count?: number | null
           id?: string
           meeting_type: string
           message: string
@@ -37,8 +41,10 @@ export type Database = {
         }
         Update: {
           business_name?: string
+          business_type?: string | null
           created_at?: string
           email?: string
+          employee_count?: number | null
           id?: string
           meeting_type?: string
           message?: string

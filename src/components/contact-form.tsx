@@ -15,7 +15,7 @@ export function ContactForm() {
   const submit = useServerFn(submitContact);
   const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting } } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", businessName: "", email: "", phone: "", meetingType: "in-person", message: "", website: "" },
+    defaultValues: { name: "", businessName: "", businessType: "", email: "", phone: "", meetingType: "in-person", message: "", website: "" },
   });
 
   if (sent) return (
@@ -51,11 +51,33 @@ export function ContactForm() {
             </div>
           ))}
         </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="contact-businessType" className="mb-2 block text-sm font-bold">Business type</label>
+            <Input id="contact-businessType" {...register("businessType")} type="text" autoComplete="organization-title" maxLength={100} required placeholder="Retail, restaurant, landscaping…" aria-invalid={Boolean(errors.businessType)} aria-describedby={errors.businessType ? "error-businessType" : undefined} className="h-11 bg-card text-card-foreground" />
+            {errors.businessType && <p id="error-businessType" role="alert" className="mt-1 text-sm">{errors.businessType.message}</p>}
+          </div>
+          <div>
+            <label htmlFor="contact-employeeCount" className="mb-2 block text-sm font-bold">Number of employees</label>
+            <Input id="contact-employeeCount" {...register("employeeCount", { valueAsNumber: true })} type="number" inputMode="numeric" min={1} max={100000} step={1} required placeholder="e.g. 12" aria-invalid={Boolean(errors.employeeCount)} aria-describedby={errors.employeeCount ? "error-employeeCount" : undefined} className="h-11 bg-card text-card-foreground" />
+            {errors.employeeCount && <p id="error-employeeCount" role="alert" className="mt-1 text-sm">{errors.employeeCount.message}</p>}
+          </div>
+        </div>
         <fieldset>
           <legend className="mb-2 text-sm font-bold">How would you like to meet?</legend>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Button type="button" variant={watch("meetingType") === "in-person" ? "secondary" : "outline"} aria-pressed={watch("meetingType") === "in-person"} onClick={() => setValue("meetingType", "in-person")} className="h-12 text-foreground"><MapPin /> In person in the Valley</Button>
-            <Button type="button" variant={watch("meetingType") === "video" ? "secondary" : "outline"} aria-pressed={watch("meetingType") === "video"} onClick={() => setValue("meetingType", "video")} className="h-12 text-foreground"><Video /> Video call</Button>
+            {([
+              ["in-person", "In person in the Valley", MapPin],
+              ["video", "Video call", Video],
+            ] as const).map(([value, label, Icon]) => {
+              const selected = watch("meetingType") === value;
+              return (
+                <button key={value} type="button" aria-pressed={selected} onClick={() => setValue("meetingType", value)} className={`flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-md border-2 px-4 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary-foreground bg-card text-card-foreground shadow-lg ring-2 ring-primary-foreground/60 hover:bg-card/90" : "border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"}`}>
+                  <Icon className="size-4 shrink-0" /> {label}
+                  {selected && <span className="ml-auto inline-flex items-center gap-1 text-xs font-black uppercase tracking-wide"><CheckCircle2 className="size-4" />Selected</span>}
+                </button>
+              );
+            })}
           </div>
         </fieldset>
         <div>

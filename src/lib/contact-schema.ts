@@ -3,6 +3,8 @@ import { z } from "zod";
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(100),
   businessName: z.string().trim().min(1, "Please enter your business name.").max(150),
+  businessType: z.string().trim().min(1, "Please enter your business type.").max(100),
+  employeeCount: z.number({ error: "Please enter the number of employees." }).int("Please enter a whole number.").min(1, "Please enter at least 1 employee.").max(100000, "Please enter 100,000 or fewer employees."),
   email: z.string().trim().email("Please enter a valid email address.").max(255),
   phone: z.string().trim().max(40),
   meetingType: z.enum(["in-person", "video"]),
