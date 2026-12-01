@@ -9,3 +9,5 @@
 - [x] Verify address validation, submission storage, and the finished preview.
 - [x] Add /thank-you and redirect successful contact submissions there.
 - [x] Verify confirmation navigation and search exclusion.
+- [x] Connect PostHog and add privacy-conscious page and saved-inquiry tracking.
+- [x] Verify PostHog events and the contact flow.

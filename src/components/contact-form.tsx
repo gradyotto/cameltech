@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
+import { capturePostHog } from "@/lib/posthog";
 
 export function ContactForm() {
   const navigate = useNavigate();
@@ -25,6 +26,8 @@ export function ContactForm() {
       setError("");
       try {
         await submit({ data });
+        window.__lovableEvents?.track?.("project.contact_form_submitted", {});
+        void capturePostHog("contact_form_submitted", window.location.pathname);
         await navigate({ to: "/thank-you" });
       } catch (failure) {
         setError(failure instanceof Error ? failure.message : "We couldn't save your message. Please try again.");
