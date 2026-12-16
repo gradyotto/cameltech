@@ -257,7 +257,7 @@ function Index() {
                 <em>More business.</em>
               </h1>
               <p>
-                We help small businesses use AI to follow up with customers, handle paperwork and
+                We help businesses use AI to follow up with customers, handle paperwork and
                 build reports in the tools they already use.
               </p>
               <a className="ct-btn" href="#contact">
