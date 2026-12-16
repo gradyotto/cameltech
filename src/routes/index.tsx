@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/arcadia_logo_blue.png.asset.json";
+import gmailLogo from "@/assets/gmail.svg.asset.json";
+import quickbooksLogo from "@/assets/quickbooks.svg.asset.json";
+import sheetsLogo from "@/assets/google-sheets.svg.asset.json";
+import hubspotLogo from "@/assets/hubspot.svg.asset.json";
+import excelLogo from "@/assets/microsoft-excel.svg.asset.json";
+import slackLogo from "@/assets/slack.svg.asset.json";
 import { ContactForm } from "@/components/contact-form";
 
 const TITLE = "CamelTech — Friendly AI help for Phoenix small businesses";
@@ -301,8 +307,25 @@ function Index() {
         <div className="ct-tools">
           <small>Tools you might already use</small>
           <div>
-            {["Gmail", "QuickBooks", "Google Sheets", "HubSpot", "Excel", "Slack"].map((t) => (
-              <strong key={t}>{t}</strong>
+            {[
+              { name: "Gmail", logo: gmailLogo, wordmark: false },
+              { name: "QuickBooks", logo: quickbooksLogo, wordmark: true },
+              { name: "Google Sheets", logo: sheetsLogo, wordmark: false },
+              { name: "HubSpot", logo: hubspotLogo, wordmark: true },
+              { name: "Excel", logo: excelLogo, wordmark: false },
+              { name: "Slack", logo: slackLogo, wordmark: false },
+            ].map((tool) => (
+              <span className="ct-tool" key={tool.name}>
+                <img
+                  src={tool.logo.url}
+                  alt={tool.name}
+                  width={tool.wordmark ? 128 : 32}
+                  height={32}
+                  loading="lazy"
+                  className={tool.wordmark ? "ct-tool-wordmark" : "ct-tool-icon"}
+                />
+                {!tool.wordmark && <strong aria-hidden="true">{tool.name}</strong>}
+              </span>
             ))}
           </div>
         </div>
@@ -449,6 +472,10 @@ const styles = `
 @media(prefers-reduced-motion:no-preference){.ct-step{animation:ctEnter .45s both}@keyframes ctEnter{from{transform:translateY(9px);opacity:0}to{opacity:1;transform:none}}}
 .ct-tools{text-align:center;background:white;padding:32px 5%}
 .ct-tools div{justify-content:center;gap:14px 5%;margin-top:16px;color:#475e75;font-size:20px}
+.ct-tool{display:inline-flex;align-items:center;gap:9px;min-height:40px}
+.ct-tool img{display:block;flex-shrink:0;object-fit:contain}
+.ct-tool-icon{width:32px;height:32px}
+.ct-tool-wordmark{width:128px;height:32px}
 .ct section{padding:64px 0}
 .ct-pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd7ca}
 .ct-pair>*{padding:18px}

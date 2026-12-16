@@ -36,3 +36,4 @@ use the editor.
 - Successful contact submissions navigate to a dedicated confirmation route that is noindex and excluded from the sitemap; this gives conversion tracking a distinct URL without indexing a receipt page.
 - PostHog loads dynamically after hydration via src/lib/posthog.ts; use memory-only persistence, no profiles/autocapture/replays, honor privacy signals, and strip URL queries to keep inquiries private.
 - Inquiry conversion events fire in the existing submit handler after a successful save, not on the thank-you page; direct visits and refreshes must not count as leads.
+- Third-party product logos use original-color SVG assets with reserved dimensions and accessible product names; keep CamelTech’s own favicon unchanged to avoid confusing site identity.
