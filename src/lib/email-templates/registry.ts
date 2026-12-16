@@ -1,5 +1,6 @@
 import { template as contactNotification } from './contact-notification'
 import { template as contactConfirmation } from './contact-confirmation'
+import { template as workflowPlan } from './workflow-plan'
 import type { ComponentType } from 'react'
 
 export interface TemplateEntry {
@@ -22,6 +23,7 @@ export interface TemplateEntry {
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'contact-notification': contactNotification,
   'contact-confirmation': contactConfirmation,
+  'workflow-plan': workflowPlan,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 }

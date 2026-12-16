@@ -27,6 +27,18 @@ describe("PostHog", () => {
     });
   });
 
+  it("sends only fixed labels with invitation and example events", async () => {
+    const { capturePostHog } = await import("@/lib/posthog");
+    await capturePostHog("review_cta_clicked", "/", { placement: "hero" });
+    await capturePostHog("demo_selected", "/", { category: "invoices", email: "sam@example.com" } as never);
+    expect(sdk.capture).toHaveBeenNthCalledWith(1, "review_cta_clicked", {
+      $current_url: `${window.location.origin}/`, $pathname: "/", placement: "hero",
+    });
+    expect(sdk.capture).toHaveBeenNthCalledWith(2, "demo_selected", {
+      $current_url: `${window.location.origin}/`, $pathname: "/", category: "invoices",
+    });
+  });
+
   it("does not collect events when Global Privacy Control is enabled", async () => {
     Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true });
     const { capturePostHog } = await import("@/lib/posthog");

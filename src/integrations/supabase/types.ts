@@ -17,48 +17,148 @@ export type Database = {
       contact_submissions: {
         Row: {
           address: string | null
-          business_name: string
+          attended: boolean
+          booked: boolean
+          business_name: string | null
           business_type: string | null
+          confirmation_status: string | null
           created_at: string
           email: string
           employee_count: number | null
+          example: string | null
           id: string
-          meeting_type: string
+          meeting_type: string | null
           message: string
           name: string
+          notification_status: string | null
           phone: string
+          proposal: boolean
+          qualified: boolean
+          request_id: string | null
+          source: string
+          won: boolean
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
-          business_name: string
+          attended?: boolean
+          booked?: boolean
+          business_name?: string | null
           business_type?: string | null
+          confirmation_status?: string | null
           created_at?: string
           email: string
           employee_count?: number | null
+          example?: string | null
           id?: string
-          meeting_type: string
+          meeting_type?: string | null
           message: string
           name: string
+          notification_status?: string | null
           phone?: string
+          proposal?: boolean
+          qualified?: boolean
+          request_id?: string | null
+          source?: string
+          won?: boolean
         }
         Update: {
           address?: string | null
-          business_name?: string
+          attended?: boolean
+          booked?: boolean
+          business_name?: string | null
           business_type?: string | null
+          confirmation_status?: string | null
           created_at?: string
           email?: string
           employee_count?: number | null
+          example?: string | null
           id?: string
-          meeting_type?: string
+          meeting_type?: string | null
           message?: string
           name?: string
+          notification_status?: string | null
           phone?: string
+          proposal?: boolean
+          qualified?: boolean
+          request_id?: string | null
+          source?: string
+          won?: boolean
+        }
+        Relationships: []
+      }
+      resource_requests: {
+        Row: {
+          annual_hours: number
+          automated_percent: number
+          created_at: string
+          delivery_status: string
+          email: string
+          hourly_cost: number
+          hours_per_week: number
+          id: string
+          marketing_consent_at: string | null
+          marketing_consent_text: string | null
+          marketing_opt_in: boolean
+          people: number
+          request_id: string | null
+          source: string
+          task: string
+        }
+        ComputedFields: never
+        Insert: {
+          annual_hours: number
+          automated_percent: number
+          created_at?: string
+          delivery_status?: string
+          email: string
+          hourly_cost: number
+          hours_per_week: number
+          id?: string
+          marketing_consent_at?: string | null
+          marketing_consent_text?: string | null
+          marketing_opt_in?: boolean
+          people: number
+          request_id?: string | null
+          source?: string
+          task: string
+        }
+        Update: {
+          annual_hours?: number
+          automated_percent?: number
+          created_at?: string
+          delivery_status?: string
+          email?: string
+          hourly_cost?: number
+          hours_per_week?: number
+          id?: string
+          marketing_consent_at?: string | null
+          marketing_consent_text?: string | null
+          marketing_opt_in?: boolean
+          people?: number
+          request_id?: string | null
+          source?: string
+          task?: string
         }
         Relationships: []
       }
     }
     Views: {
-      [_ in never]: never
+      lead_scorecard_weekly: {
+        Row: {
+          attended: number | null
+          booked: number | null
+          proposals: number | null
+          qualified: number | null
+          qualified_per_attended: number | null
+          review_requests: number | null
+          week_starting: string | null
+          won: number | null
+          won_per_qualified: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never

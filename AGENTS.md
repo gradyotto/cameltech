@@ -37,3 +37,12 @@ use the editor.
 - PostHog loads dynamically after hydration via src/lib/posthog.ts; use memory-only persistence, no profiles/autocapture/replays, honor privacy signals, and strip URL queries to keep inquiries private.
 - Inquiry conversion events fire in the existing submit handler after a successful save, not on the thank-you page; direct visits and refreshes must not count as leads.
 - Third-party product logos use original-color SVG assets with reserved dimensions and accessible product names; keep CamelTech’s own favicon unchanged to avoid confusing site identity.
+- Review requests and the earlier long form share one public server function (src/lib/contact.functions.ts) writing to contact_submissions; intake details are nullable so old payloads and old rows stay valid.
+- Each review or plan request carries a browser-generated requestId stored under a unique constraint; retries and double taps reuse it so one person is saved and counted once.
+- Email delivery results are recorded on the saved row (notification_status, confirmation_status, delivery_status) after sending; this allows a re-send without creating a second lead.
+- Plan (worksheet) requests live in resource_requests with their own server function (src/lib/plan.functions.ts, plan.server.ts); they never send inquiry alerts or fire the inquiry conversion.
+- Calculator math, limits and plan copy live in src/lib/workflow-plan.ts and are recalculated on the server from bounded inputs; browser totals are never trusted.
+- Analytics events are a typed list in src/lib/posthog.ts with allowlisted fixed-label properties only; add new events there, never ad hoc, to keep personal data out.
+- Lead source comes only from known ?src= codes in src/lib/lead-source.ts, held in memory for the visit; anything else is stored as "unknown".
+- Homepage example selection is shared React state in src/routes/index.tsx; links call it directly instead of simulating tab clicks.
+- /review accepts only a fixed example key in its search; never put personal details in links.

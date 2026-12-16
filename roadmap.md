@@ -13,4 +13,10 @@
 - [x] Verify PostHog events and the contact flow.
 - [x] Remove the hero Replay button and clarify the calculator’s time-saving percentage label.
 - [x] Verify the examples and calculator on desktop and mobile.
-- [x] Replace the tools section’s text-only names with authentic product logos and verify desktop and mobile display.
+- [x] Replace the tools section’s text-only names with authentic product logos and verify desktop and mobile display.- [x] Lead generation brief: database changes for short review requests, plan requests and the lead log.
+- [x] Brief: one offer, three outcomes, project sizes and the reordered homepage.
+- [x] Brief: /review page with the three-field request, updated emails and thank-you copy.
+- [x] Brief: calculator with task picker, numeric inputs, printable plan and emailed plan.
+- [x] Brief: tracking events, source codes, search titles and canonical links.
+- [x] Brief: run the launch checks at 375, 390, 768 and 1440 and report the results.
+- [ ] Waiting on Grady: approve project sizes and tool list, scheduling link, portrait, client story, tips email provider and follow-up emails.

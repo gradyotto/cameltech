@@ -8,14 +8,14 @@ interface Props { name?: string }
 const Email = ({ name }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Thanks for reaching out to CamelTech</Preview>
+    <Preview>Your request is in. Grady will email you to find a time.</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>CAMELTECH</Text>
-        <Heading style={h1}>{name ? `Thanks, ${name}!` : "Thanks for reaching out!"}</Heading>
-        <Text style={text}>We got your message and we're looking forward to learning about your business.</Text>
-        <Text style={text}>Someone from our Phoenix team will be in touch soon to find a time to talk — no pressure, just a friendly conversation.</Text>
-        <Text style={text}>— The CamelTech team</Text>
+        <Heading style={h1}>{name ? `Thanks, ${name}. Your request is in.` : "Thanks, your request is in."}</Heading>
+        <Text style={text}>Grady will email you to find a time for your free 30-minute review.</Text>
+        <Text style={text}>This is a request, so nothing is on the calendar yet. If it helps, bring one example of the task you’d like to stop doing by hand.</Text>
+        <Text style={text}>— CamelTech, Phoenix, AZ</Text>
       </Container>
     </Body>
   </Html>
@@ -23,7 +23,7 @@ const Email = ({ name }: Props) => (
 
 export const template = {
   component: Email,
-  subject: "Thanks for reaching out to CamelTech",
-  displayName: "Contact confirmation",
+  subject: "Your CamelTech review request is in",
+  displayName: "Review request confirmation",
   previewData: { name: "Maria" },
 } satisfies TemplateEntry;
