@@ -11,3 +11,5 @@
 - [x] Verify confirmation navigation and search exclusion.
 - [x] Connect PostHog and add privacy-conscious page and saved-inquiry tracking.
 - [x] Verify PostHog events and the contact flow.
+- [x] Remove the hero Replay button and clarify the calculator’s time-saving percentage label.
+- [x] Verify the examples and calculator on desktop and mobile.

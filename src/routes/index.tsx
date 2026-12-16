@@ -104,9 +104,6 @@ function Demo() {
       </div>
       <div className="ct-row">
         <small>Sample · {item.trade}</small>
-        <button onClick={() => replay(run + 1)}>
-          <RotateCcw size={15} /> Replay
-        </button>
       </div>
       <div aria-live="polite" key={run}>
         <h3>{item.title}</h3>
@@ -132,7 +129,7 @@ const settings = [
   { label: "People doing this task", min: 1, max: 50, value: 3 },
   { label: "Hours per person each week", min: 0, max: 40, value: 5 },
   { label: "Hourly cost per person", min: 1, max: 200, value: 30 },
-  { label: "Share of work automated", min: 0, max: 100, value: 70 },
+  { label: "Percent of those hours AI could save", min: 0, max: 100, value: 70 },
 ];
 function Calculator() {
   const [values, set] = useState(settings.map((s) => s.value));
