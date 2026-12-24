@@ -37,8 +37,6 @@ import {
   FileText,
   CalendarDays,
   ChartColumn,
-  ListChecks,
-  Sparkles,
 } from "lucide-react";
 
 const examples = [
@@ -87,50 +85,6 @@ const examples = [
     after: "You approve a message to a customer whose availability matches.",
   },
 ];
-function Demo() {
-  const [selected, pick] = useState(0);
-  const [run, replay] = useState(0);
-  const item = examples[selected]!;
-  return (
-    <div id="demo" className="ct-demo">
-      <div className="ct-tabs">
-        {examples.map(({ label, icon: Icon }, i) => (
-          <button
-            key={label}
-            aria-pressed={selected === i}
-            onClick={() => {
-              pick(i);
-              replay(run + 1);
-            }}
-          >
-            <Icon size={18} />
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="ct-row">
-        <small>Sample · {item.trade}</small>
-      </div>
-      <div aria-live="polite" key={run}>
-        <h3>{item.title}</h3>
-        {[item.source, item.action, item.result].map((text, i) => {
-          const Icon = [item.icon, Sparkles, ListChecks][i]!;
-          return (
-            <div className="ct-step" key={text} style={{ animationDelay: i * 0.85 + "s" }}>
-              <span>
-                <Icon size={19} />
-              </span>
-              <div>
-                <strong>{["Incoming", "CamelTech at work", "Ready for your review"][i]}</strong>
-                <p>{text}</p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 const settings = [
   { label: "People doing this task", min: 1, max: 50, value: 3 },
   { label: "Hours per person each week", min: 0, max: 40, value: 5 },
@@ -246,25 +200,23 @@ function Index() {
           </a>
         </header>
         <div className="ct-hero">
-          <div className="ct-wrap ct-grid">
+          <div className="ct-wrap ct-hero-content">
             <div>
               <small>
                 <MapPin size={16} /> Phoenix, Arizona
               </small>
               <h1>We put AI to work for your business</h1>
               <h2 className="ct-hero-description">
-                CamelTech builds custom AI tools and automations around your existing processes,
-                software, and people. Then we work directly with your team to make sure they know
-                how to use them, improve them, and get more done every day.
+                CamelTech gives small and growing businesses access to the same AI and automation
+                capabilities as larger companies. From customer communication to financial reporting,
+                we build practical solutions without the complexity or cost of an in-house technology
+                team.
               </h2>
               <a className="ct-btn" href="#contact">
-                Request a free chat <ArrowRight size={18} />
-              </a>{" "}
-              <a className="ct-link" href="#savings">
-                Estimate time saved
+                Request a free consult <ArrowRight size={18} />
               </a>
               <div className="ct-trust">
-                {["30 minutes", "Upfront pricing", "In person or online"].map((t) => (
+                {["30 minute free consult", "Upfront pricing", "In person or online"].map((t) => (
                   <span key={t}>
                     <Check size={16} />
                     {t}
@@ -272,7 +224,6 @@ function Index() {
                 ))}
               </div>
             </div>
-            <Demo />
           </div>
           <svg aria-hidden="true" viewBox="0 0 1440 155" preserveAspectRatio="none">
             <circle cx="310" cy="117" r="74" fill="#ffca87" />
@@ -326,7 +277,7 @@ function Index() {
             ))}
           </div>
         </div>
-        <section className="ct-wrap">
+        <section id="demo" className="ct-wrap">
           <small>Before and after</small>
           <h2>What changes in your day?</h2>
           <div className="ct-pair">
@@ -334,7 +285,7 @@ function Index() {
             <strong>With CamelTech</strong>
           </div>
           {examples.map((e) => (
-            <div className="ct-pair" key={e.label}>
+            <div className="ct-pair" id={`example-${e.label.toLowerCase()}`} key={e.label}>
               <span>{e.before}</span>
               <span>{e.after}</span>
             </div>
@@ -349,10 +300,7 @@ function Index() {
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <a
-                  href="#demo"
-                  onClick={() =>
-                    document.querySelectorAll<HTMLButtonElement>(".ct-tabs button")[i]?.click()
-                  }
+                  href={`#example-${examples[i]!.label.toLowerCase()}`}
                 >
                   See {examples[i]!.label.toLowerCase()} <ArrowRight size={16} />
                 </a>
@@ -443,6 +391,9 @@ const styles = `
 .ct-grid{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:6%}
 .ct-grid>*{min-width:0}
 .ct-hero{padding-top:56px;background:linear-gradient(#fffaf0 65%,#ffe8c9)}
+.ct-hero-content{text-align:center}
+.ct-hero-content h1{max-width:900px;margin:19px auto 24px}
+.ct-hero-content .ct-trust{justify-content:center}
 .ct-hero>svg{display:block;width:100%;height:clamp(80px,10vw,165px);margin-top:16px}
 .ct small{font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
 .ct h1,.ct h2,.ct h3{font:600 clamp(42px,5.65vw,76px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.045em;margin:19px 0}
@@ -450,7 +401,7 @@ const styles = `
 .ct h2{font-size:clamp(33px,4vw,50px);margin-bottom:32px}
 .ct h3{font-size:25px;letter-spacing:-.025em;margin:10px 0 20px}
 .ct p{margin:0 0 20px}
-.ct h2.ct-hero-description{max-width:490px;font:400 19px/1.55 Nunito,system-ui,sans-serif;letter-spacing:normal;margin:0 0 25px}
+.ct h2.ct-hero-description{max-width:800px;font:400 19px/1.55 Nunito,system-ui,sans-serif;letter-spacing:normal;margin:0 auto 25px}
 .ct-trust{margin-top:26px;gap:14px}
 .ct-trust span{color:#34594f;font-size:13px}
 .ct-demo,.ct article{border:1px solid #e3dece;background:#fff;border-radius:24px;padding:28px}

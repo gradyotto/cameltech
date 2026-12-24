@@ -15,3 +15,4 @@
 - [x] Verify the examples and calculator on desktop and mobile.
 - [x] Replace the tools section’s text-only names with authentic product logos and verify desktop and mobile display.
 - [x] Update and verify the approved hero headline and supporting text, preserving the background.
+- [x] Simplify and center the hero, update consult wording, and verify desktop and phone layouts.
