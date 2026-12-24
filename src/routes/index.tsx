@@ -392,7 +392,7 @@ const styles = `
 .ct-grid>*{min-width:0}
 .ct-hero{padding-top:56px;background:linear-gradient(#fffaf0 65%,#ffe8c9)}
 .ct-hero-content{text-align:center}
-.ct-hero-content h1{max-width:900px;margin:19px auto 24px}
+.ct .ct-hero-content h1{max-width:900px;margin:19px auto 24px}
 .ct-hero-content .ct-trust{justify-content:center}
 .ct-hero>svg{display:block;width:100%;height:clamp(80px,10vw,165px);margin-top:16px}
 .ct small{font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
