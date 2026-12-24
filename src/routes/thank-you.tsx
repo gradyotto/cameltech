@@ -3,8 +3,8 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import logo from "@/assets/arcadia_logo_blue.png.asset.json";
 import { Button } from "@/components/ui/button";
 
-const TITLE = "Your request is in | CamelTech";
-const DESCRIPTION = "Thanks, your review request is in. Grady will email you to find a time.";
+const TITLE = "Thanks for reaching out — CamelTech";
+const DESCRIPTION = "Thank you for contacting CamelTech. Our Phoenix-based team will be in touch to talk about your business.";
 
 export const Route = createFileRoute("/thank-you")({
   staticData: { sitemap: false },
@@ -34,9 +34,9 @@ function ThankYou() {
       <main className="flex flex-1 items-center justify-center px-6 py-16">
         <div className="w-full max-w-2xl text-center">
           <CheckCircle2 className="mx-auto size-12 text-primary" aria-hidden="true" />
-          <h1 className="mt-6 text-4xl font-semibold leading-tight md:text-5xl">Thanks, your request is in.</h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Grady will email you to find a time for your free 30-minute review.</p>
-          <p className="mt-4 text-muted-foreground">This is a request, so nothing is on the calendar yet. Bring one example of the task if you can.</p>
+          <h1 className="mt-6 text-4xl font-semibold leading-tight md:text-5xl">Thanks for reaching out!</h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">Your message has been received. Our Phoenix-based team will be in touch to learn more about your business and find a good time to chat.</p>
+          <p className="mt-4 text-muted-foreground">This is a request to connect, not a confirmed appointment yet.</p>
           <Button asChild size="lg" className="mt-8">
             <Link to="/"><ArrowLeft aria-hidden="true" />Back to CamelTech</Link>
           </Button>

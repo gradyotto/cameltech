@@ -10,7 +10,6 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
-import { rememberSource } from "@/lib/lead-source";
 import { capturePostHog } from "@/lib/posthog";
 
 import appCss from "../styles.css?url";
@@ -85,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Workflow Automation for Phoenix Small Businesses | CamelTech" },
-      { name: "description", content: "CamelTech helps Phoenix small businesses automate customer follow-ups, invoice entry and weekly reports with the tools they already use." },
+      { title: "CamelTech — Friendly AI help for Phoenix small businesses" },
+      { name: "description", content: "CamelTech helps small and growing businesses automate everyday work with AI, in plain language." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Workflow Automation for Phoenix Small Businesses | CamelTech" },
-      { property: "og:description", content: "CamelTech helps Phoenix small businesses automate customer follow-ups, invoice entry and weekly reports with the tools they already use." },
+      { property: "og:title", content: "CamelTech — Friendly AI help for Phoenix small businesses" },
+      { property: "og:description", content: "CamelTech helps small and growing businesses automate everyday work with AI, in plain language." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -128,9 +127,6 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useLocation({ select: (location) => location.pathname });
   const previousPath = useRef<string | null>(null);
-
-  // Known campaign codes only, kept in memory for this visit.
-  useEffect(() => rememberSource(window.location.search), []);
 
   useEffect(() => {
     if (previousPath.current === pathname) return;

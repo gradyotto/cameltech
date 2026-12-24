@@ -20,10 +20,4 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).toBe("/thank-you");
     expect(router.routesById["/thank-you"].options.staticData?.sitemap).toBe(false);
   });
-  it("matches /review and includes it in the sitemap", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    const matches = router.matchRoutes("/review");
-    expect(matches.at(-1)?.routeId).toBe("/review");
-    expect(router.routesById["/review"].options.staticData?.sitemap).toBe(true);
-  });
 });

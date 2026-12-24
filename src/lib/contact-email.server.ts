@@ -1,26 +1,28 @@
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { sendTemplateEmail, type SendTemplateEmailResult } from "@/lib/email-templates/send-email";
+import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import type { ContactInput } from "./contact-schema";
 
-const outcome = (result: PromiseSettledResult<SendTemplateEmailResult>) =>
-  result.status === "rejected" ? "failed" : result.value.sent ? "sent" : "suppressed";
-
-// Emails never block a saved request: the lead is already stored, and each delivery
-// result is recorded on it so a failed email can be re-sent without creating a second lead.
-export async function sendContactEmails(id: string, replyTo: string, templateData: Record<string, string | number>) {
-  const [notification, confirmation] = await Promise.allSettled([
+// Emails never block a saved submission: failures are logged, the lead is already stored.
+export async function sendContactEmails(id: string, data: ContactInput) {
+  const templateData = {
+    name: data.name,
+    businessName: data.businessName,
+    businessType: data.businessType,
+    employeeCount: data.employeeCount,
+    email: data.email,
+    phone: data.phone,
+    meetingType: data.meetingType === "in-person" ? "In person" : "Video call",
+    address: data.address,
+    message: data.message,
+  };
+  const sends = [
     sendTemplateEmail("contact-notification", "grady@cameltech.ai", {
-      templateData, idempotencyKey: `contact-notification-${id}`, replyTo,
+      templateData, idempotencyKey: `contact-notification-${id}`, replyTo: data.email,
     }),
-    sendTemplateEmail("contact-confirmation", replyTo, {
+    sendTemplateEmail("contact-confirmation", data.email, {
       templateData, idempotencyKey: `contact-confirmation-${id}`,
     }),
-  ]);
-  for (const result of [notification, confirmation]) {
+  ];
+  for (const result of await Promise.allSettled(sends)) {
     if (result.status === "rejected") console.error("[contact email] send failed", result.reason);
   }
-  const { error } = await supabaseAdmin.from("contact_submissions").update({
-    notification_status: outcome(notification),
-    confirmation_status: outcome(confirmation),
-  }).eq("id", id);
-  if (error) console.error("[contact email] status not recorded", error.message);
 }
