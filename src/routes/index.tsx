@@ -1,11 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "@/assets/arcadia_logo_blue.png.asset.json";
-import gmailLogo from "@/assets/gmail.svg.asset.json";
-import quickbooksLogo from "@/assets/quickbooks.svg.asset.json";
-import sheetsLogo from "@/assets/google-sheets.svg.asset.json";
-import hubspotLogo from "@/assets/hubspot.svg.asset.json";
-import excelLogo from "@/assets/microsoft-excel.svg.asset.json";
-import slackLogo from "@/assets/slack.svg.asset.json";
 import { ContactForm } from "@/components/contact-form";
 
 const TITLE = "CamelTech — Friendly AI help for Phoenix small businesses";
@@ -213,31 +207,6 @@ function Index() {
             ))}
           </svg>
         </div>
-        <div className="ct-tools">
-          <small>Tools you might already use</small>
-          <div>
-            {[
-              { name: "Gmail", logo: gmailLogo, wordmark: false },
-              { name: "QuickBooks", logo: quickbooksLogo, wordmark: true },
-              { name: "Google Sheets", logo: sheetsLogo, wordmark: false },
-              { name: "HubSpot", logo: hubspotLogo, wordmark: true },
-              { name: "Excel", logo: excelLogo, wordmark: false },
-              { name: "Slack", logo: slackLogo, wordmark: false },
-            ].map((tool) => (
-              <span className="ct-tool" key={tool.name}>
-                <img
-                  src={tool.logo.url}
-                  alt={tool.name}
-                  width={tool.wordmark ? 128 : 32}
-                  height={32}
-                  loading="lazy"
-                  className={tool.wordmark ? "ct-tool-wordmark" : "ct-tool-icon"}
-                />
-                {!tool.wordmark && <strong aria-hidden="true">{tool.name}</strong>}
-              </span>
-            ))}
-          </div>
-        </div>
         <section id="what-we-do" className="ct-wrap ct-what">
           <div className="ct-what-intro">
             <small>What we do</small>
@@ -342,7 +311,7 @@ const styles = `
 .ct a,.ct button,.ct small,.ct-trust span,.ct-brand{display:inline-flex;align-items:center;gap:8px;color:#175ba5;font-weight:750;text-decoration:none}
 .ct button{background:none;border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px}
 .ct a:hover,.ct button:hover{text-decoration:underline}
-.ct nav,.ct-trust,.ct-tools div{display:flex;gap:26px;flex-wrap:wrap}
+.ct nav,.ct-trust{display:flex;gap:26px;flex-wrap:wrap}
 .ct nav a{font-size:15px;color:inherit}
 .ct .ct-brand{font:700 24px Fraunces,Georgia,serif;color:inherit}
 .ct-brand img{width:107px}
@@ -381,12 +350,6 @@ const styles = `
 .ct-step p{font-size:15px;margin:3px 0 0}
 .ct-step strong{font-size:15px}
 @media(prefers-reduced-motion:no-preference){.ct-step{animation:ctEnter .45s both}@keyframes ctEnter{from{transform:translateY(9px);opacity:0}to{opacity:1;transform:none}}}
-.ct-tools{text-align:center;background:white;padding:32px 5%}
-.ct-tools div{justify-content:center;gap:14px 5%;margin-top:16px;color:#475e75;font-size:20px}
-.ct-tool{display:inline-flex;align-items:center;gap:9px;min-height:40px}
-.ct-tool img{display:block;flex-shrink:0;object-fit:contain}
-.ct-tool-icon{width:32px;height:32px}
-.ct-tool-wordmark{width:128px;height:32px}
 .ct section{padding:64px 0}
 .ct-what-intro{text-align:center;max-width:760px;margin:0 auto 48px}
 .ct-what-intro h2{margin-bottom:22px}
@@ -408,5 +371,5 @@ const styles = `
 .ct details{border-top:1px solid #dad6ca}
 .ct summary{cursor:pointer;padding:19px 0;font-weight:bold}
 @media(max-width:1000px){.ct nav{display:none}.ct-grid{grid-template-columns:1fr;gap:38px}.ct-wrap{max-width:670px}.ct-list{grid-template-columns:1fr 1fr}.ct-hero{padding-top:30px}.ct h1{font-size:clamp(38px,10.4vw,66px)}}
-@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-demo{padding:15px}.ct-tabs button{font-size:12px;padding:8px 3px}.ct-brand img{width:64px}.ct .ct-brand{font-size:19px}.ct header .ct-btn{padding:9px 12px}.ct section{padding:38px 0}.ct-pillars{grid-template-columns:1fr;gap:36px}.ct-what-intro{margin-bottom:36px}.ct-trust{gap:7px}.ct-link{margin:18px 6px}.ct small{font-size:10px}.ct h2.ct-hero-description{font-size:17px}.ct-tools div{font-size:16px}.ct-demo small{letter-spacing:.7px}}
+@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-demo{padding:15px}.ct-tabs button{font-size:12px;padding:8px 3px}.ct-brand img{width:64px}.ct .ct-brand{font-size:19px}.ct header .ct-btn{padding:9px 12px}.ct section{padding:38px 0}.ct-pillars{grid-template-columns:1fr;gap:36px}.ct-what-intro{margin-bottom:36px}.ct-trust{gap:7px}.ct-link{margin:18px 6px}.ct small{font-size:10px}.ct h2.ct-hero-description{font-size:17px}.ct-demo small{letter-spacing:.7px}}
 `;
