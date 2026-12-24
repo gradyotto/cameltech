@@ -33,57 +33,18 @@ import {
   ArrowRight,
   RotateCcw,
   Check,
-  Mail,
-  FileText,
-  CalendarDays,
-  ChartColumn,
+  Cable,
+  Sparkles,
+  Users,
 } from "lucide-react";
 
-const examples = [
-  {
-    label: "Inquiries",
-    icon: Mail,
-    trade: "Landscaping",
-    title: "From first email to follow-up",
-    source: "“Could you quote a paver patio in Mesa? Thursday works for me.”",
-    action: "A new lead goes into your spreadsheet with the job, city and preferred day.",
-    result: "“Hi Sam, could you send the approximate patio dimensions before we set up a visit?”",
-    before: "A quote request gets buried in your inbox.",
-    after: "A draft reply and a follow-up reminder are ready for you.",
-  },
-  {
-    label: "Invoices",
-    icon: FileText,
-    trade: "Construction",
-    title: "From PDF to payment review",
-    source: "Desert Supply · Invoice 417 · $840 · Due May 8",
-    action: "The invoice number matches an existing entry in your books.",
-    result: "Possible duplicate. Check invoice 417 before approving payment.",
-    before: "You retype each bill and check for duplicates.",
-    after: "You review extracted totals and flagged bills.",
-  },
-  {
-    label: "Reports",
-    icon: ChartColumn,
-    trade: "Retail",
-    title: "Your Monday sales recap",
-    source: "This week’s sales were $12,600 across 210 orders. Last week’s sales were $12,000.",
-    action: "The report compares sales and calculates the average order value.",
-    result: "Sales grew 5% this week. Customers spent an average of $60 per order.",
-    before: "You spend Monday combining sales exports.",
-    after: "A weekly summary arrives with the numbers already compared.",
-  },
-  {
-    label: "Scheduling",
-    icon: CalendarDays,
-    trade: "Home services",
-    title: "A last-minute opening",
-    source: "“I need to cancel my Friday service visit at 10.”",
-    action: "The calendar flags the opening and finds a customer who requested Friday morning.",
-    result: "“Hi Lee, we have an opening Friday at 10. Would that work for you?”",
-    before: "You call down a list to fill an empty slot.",
-    after: "You approve a message to a customer whose availability matches.",
-  },
+const pillars = [
+  { id: "connect-tools", title: "Connect your tools", icon: Cable,
+    text: "Keep information moving between your inbox, spreadsheets, and business software—without entering it twice." },
+  { id: "simplify-work", title: "Simplify everyday work", icon: Sparkles,
+    text: "Make customer follow-ups, paperwork, and reporting easier with automations built around how you work." },
+  { id: "team-ai", title: "Help your team use AI", icon: Users,
+    text: "Give your people practical tools and hands-on guidance they can use in their daily work." },
 ];
 const settings = [
   { label: "People doing this task", min: 1, max: 50, value: 3 },
@@ -145,12 +106,12 @@ function Calculator() {
   );
 }
 const services = [
-  ["Workflow automation", "Send reminders when estimates go unanswered.", 3],
-  ["AI consulting", "Pick one task worth trying first and define how you’ll measure success.", 0],
-  ["Custom assistants", "Draft answers using your own service guide and pricing rules.", 0],
-  ["Reports and dashboards", "Get a weekly email with sales trends and unusual changes.", 2],
-  ["Software integrations", "Move invoice details from your inbox to your accounting software.", 1],
-  ["Team workshops", "Practice reviewing AI drafts together using sample customer requests.", 0],
+  ["Workflow automation", "Send reminders when estimates go unanswered.", 1],
+  ["AI consulting", "Pick one task worth trying first and define how you’ll measure success.", 2],
+  ["Custom assistants", "Draft answers using your own service guide and pricing rules.", 1],
+  ["Reports and dashboards", "Get a weekly email with sales trends and unusual changes.", 1],
+  ["Software integrations", "Move invoice details from your inbox to your accounting software.", 0],
+  ["Team workshops", "Practice reviewing AI drafts together using sample customer requests.", 2],
 ] as const;
 const faqs = [
   [
@@ -189,7 +150,7 @@ function Index() {
             CamelTech
           </a>
           <nav>
-            <a href="#demo">Examples</a>
+            <a href="#what-we-do">What we do</a>
             <a href="#help">Services</a>
             <a href="#savings">Calculator</a>
             <a href="#how">How it works</a>
@@ -277,19 +238,21 @@ function Index() {
             ))}
           </div>
         </div>
-        <section id="demo" className="ct-wrap">
-          <small>Before and after</small>
-          <h2>What changes in your day?</h2>
-          <div className="ct-pair">
-            <strong>Today</strong>
-            <strong>With CamelTech</strong>
+        <section id="what-we-do" className="ct-wrap ct-what">
+          <div className="ct-what-intro">
+            <small>What we do</small>
+            <h2>Practical AI help. Built around your business.</h2>
+            <p>We connect the tools you already use, take repetitive work off your plate, and help your team put AI to use with confidence.</p>
           </div>
-          {examples.map((e) => (
-            <div className="ct-pair" id={`example-${e.label.toLowerCase()}`} key={e.label}>
-              <span>{e.before}</span>
-              <span>{e.after}</span>
-            </div>
-          ))}
+          <div className="ct-pillars">
+            {pillars.map(({ id, title, text, icon: Icon }) => (
+              <div className="ct-pillar" id={id} key={id}>
+                <Icon size={28} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
         </section>
         <section id="help" className="ct-wrap">
           <small>Services</small>
@@ -300,9 +263,9 @@ function Index() {
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <a
-                  href={`#example-${examples[i]!.label.toLowerCase()}`}
+                  href={`#${pillars[i]!.id}`}
                 >
-                  See {examples[i]!.label.toLowerCase()} <ArrowRight size={16} />
+                  Explore: {pillars[i]!.title} <ArrowRight size={16} />
                 </a>
               </article>
             ))}
@@ -425,9 +388,14 @@ const styles = `
 .ct-tool-icon{width:32px;height:32px}
 .ct-tool-wordmark{width:128px;height:32px}
 .ct section{padding:64px 0}
-.ct-pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd7ca}
-.ct-pair>*{padding:18px}
-.ct-pair>:last-child{background:#e7f2fe;color:#154d84}
+.ct-what-intro{text-align:center;max-width:760px;margin:0 auto 48px}
+.ct-what-intro h2{margin-bottom:22px}
+.ct-what-intro p{max-width:680px;margin:0 auto}
+.ct-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.ct-pillar{scroll-margin-top:32px}
+.ct-pillar>svg{color:#175ba5;display:block;margin-bottom:20px}
+.ct-pillar h3{margin:0 0 14px;line-height:1.2}
+.ct-pillar p{margin:0}
 .ct-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ct article{display:flex;flex-direction:column;align-items:start}
 .ct article a{margin-top:auto;font-size:15px}
@@ -440,5 +408,5 @@ const styles = `
 .ct details{border-top:1px solid #dad6ca}
 .ct summary{cursor:pointer;padding:19px 0;font-weight:bold}
 @media(max-width:1000px){.ct nav{display:none}.ct-grid{grid-template-columns:1fr;gap:38px}.ct-wrap{max-width:670px}.ct-list{grid-template-columns:1fr 1fr}.ct-hero{padding-top:30px}.ct h1{font-size:clamp(38px,10.4vw,66px)}}
-@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-demo{padding:15px}.ct-tabs button{font-size:12px;padding:8px 3px}.ct-brand img{width:64px}.ct .ct-brand{font-size:19px}.ct header .ct-btn{padding:9px 12px}.ct section{padding:38px 0}.ct-pair>*{padding:10px;font-size:15px}.ct-trust{gap:7px}.ct-link{margin:18px 6px}.ct small{font-size:10px}.ct h2.ct-hero-description{font-size:17px}.ct-tools div{font-size:16px}.ct-demo small{letter-spacing:.7px}}
+@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-demo{padding:15px}.ct-tabs button{font-size:12px;padding:8px 3px}.ct-brand img{width:64px}.ct .ct-brand{font-size:19px}.ct header .ct-btn{padding:9px 12px}.ct section{padding:38px 0}.ct-pillars{grid-template-columns:1fr;gap:36px}.ct-what-intro{margin-bottom:36px}.ct-trust{gap:7px}.ct-link{margin:18px 6px}.ct small{font-size:10px}.ct h2.ct-hero-description{font-size:17px}.ct-tools div{font-size:16px}.ct-demo small{letter-spacing:.7px}}
 `;
