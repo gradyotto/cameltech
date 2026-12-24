@@ -251,15 +251,12 @@ function Index() {
               <small>
                 <MapPin size={16} /> Phoenix, Arizona
               </small>
-              <h1>
-                Less busywork.
-                <br />
-                <em>More business.</em>
-              </h1>
-              <p>
-                We help businesses use AI to follow up with customers, handle paperwork and
-                build reports in the tools they already use.
-              </p>
+              <h1>We put AI to work for your business</h1>
+              <h2 className="ct-hero-description">
+                CamelTech builds custom AI tools and automations around your existing processes,
+                software, and people. Then we work directly with your team to make sure they know
+                how to use them, improve them, and get more done every day.
+              </h2>
               <a className="ct-btn" href="#contact">
                 Request a free chat <ArrowRight size={18} />
               </a>{" "}
@@ -453,7 +450,7 @@ const styles = `
 .ct h2{font-size:clamp(33px,4vw,50px);margin-bottom:32px}
 .ct h3{font-size:25px;letter-spacing:-.025em;margin:10px 0 20px}
 .ct p{margin:0 0 20px}
-.ct h1+p{max-width:490px;font-size:19px;margin-bottom:25px}
+.ct h2.ct-hero-description{max-width:490px;font:400 19px/1.55 Nunito,system-ui,sans-serif;letter-spacing:normal;margin:0 0 25px}
 .ct-trust{margin-top:26px;gap:14px}
 .ct-trust span{color:#34594f;font-size:13px}
 .ct-demo,.ct article{border:1px solid #e3dece;background:#fff;border-radius:24px;padding:28px}
@@ -492,5 +489,5 @@ const styles = `
 .ct details{border-top:1px solid #dad6ca}
 .ct summary{cursor:pointer;padding:19px 0;font-weight:bold}
 @media(max-width:1000px){.ct nav{display:none}.ct-grid{grid-template-columns:1fr;gap:38px}.ct-wrap{max-width:670px}.ct-list{grid-template-columns:1fr 1fr}.ct-hero{padding-top:30px}.ct h1{font-size:clamp(38px,10.4vw,66px)}}
-@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-demo{padding:15px}.ct-tabs button{font-size:12px;padding:8px 3px}.ct-brand img{width:64px}.ct .ct-brand{font-size:19px}.ct header .ct-btn{padding:9px 12px}.ct section{padding:38px 0}.ct-pair>*{padding:10px;font-size:15px}.ct-trust{gap:7px}.ct-link{margin:18px 6px}.ct small{font-size:10px}.ct h1+p{font-size:17px}.ct-tools div{font-size:16px}.ct-demo small{letter-spacing:.7px}}
+@media(max-width:560px){.ct-list{grid-template-columns:1fr}.ct-demo{padding:15px}.ct-tabs button{font-size:12px;padding:8px 3px}.ct-brand img{width:64px}.ct .ct-brand{font-size:19px}.ct header .ct-btn{padding:9px 12px}.ct section{padding:38px 0}.ct-pair>*{padding:10px;font-size:15px}.ct-trust{gap:7px}.ct-link{margin:18px 6px}.ct small{font-size:10px}.ct h2.ct-hero-description{font-size:17px}.ct-tools div{font-size:16px}.ct-demo small{letter-spacing:.7px}}
 `;

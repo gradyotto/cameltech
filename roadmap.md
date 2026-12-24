@@ -14,3 +14,4 @@
 - [x] Remove the hero Replay button and clarify the calculator’s time-saving percentage label.
 - [x] Verify the examples and calculator on desktop and mobile.
 - [x] Replace the tools section’s text-only names with authentic product logos and verify desktop and mobile display.
+- [x] Update and verify the approved hero headline and supporting text, preserving the background.
