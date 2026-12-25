@@ -29,6 +29,13 @@
       "when": 1797382607639,
       "tag": "0003_short_review_requests_and_workflow_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798220723740,
+      "tag": "0004_add_consultation_interest",
+      "breakpoints": true
     }
   ]
 }

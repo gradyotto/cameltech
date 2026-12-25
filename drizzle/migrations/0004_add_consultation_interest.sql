@@ -1,0 +1,1 @@
+ALTER TABLE public.contact_submissions ADD COLUMN interest text CHECK (interest IN ('curious', 'daily', 'all-in', 'unsure')); COMMENT ON COLUMN public.contact_submissions.interest IS 'Selected AI journey service, nullable for older contact messages';

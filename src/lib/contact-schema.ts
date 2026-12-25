@@ -22,3 +22,12 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+export const reviewSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name.").max(100),
+  email: z.string().trim().email("Please enter a valid email address.").max(255),
+  interest: z.enum(['curious', 'daily', 'all-in', 'unsure']),
+  answer: z.string().trim().min(1, "Please tell us a little about your goal.").max(3000),
+  requestId: z.uuid(),
+  website: z.string().max(0),
+});
+export type ReviewInput = z.infer<typeof reviewSchema>;

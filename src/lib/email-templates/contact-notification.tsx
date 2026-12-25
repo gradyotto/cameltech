@@ -5,7 +5,7 @@ import { brand, card, container, h1, label, main, text, value } from "./styles";
 
 interface Props {
   name?: string; businessName?: string; businessType?: string; employeeCount?: number;
-  email?: string; phone?: string; meetingType?: string; address?: string; message?: string;
+  email?: string; phone?: string; meetingType?: string; address?: string; message?: string; interest?: string;
 }
 
 const Field = ({ title, children }: { title: string; children?: React.ReactNode }) =>
@@ -21,6 +21,7 @@ const Email = (p: Props) => (
         <Heading style={h1}>New contact form submission</Heading>
         <Text style={text}>Reply to this email to answer {p.name || "them"} directly.</Text>
         <Section style={card}>
+          <Field title="Service interest">{p.interest}</Field>
           <Field title="Name">{p.name}</Field>
           <Field title="Business">{p.businessName}</Field>
           <Field title="Business type">{p.businessType}</Field>

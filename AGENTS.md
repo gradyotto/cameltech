@@ -37,3 +37,7 @@ use the editor.
 - PostHog loads dynamically after hydration via src/lib/posthog.ts; use memory-only persistence, no profiles/autocapture/replays, honor privacy signals, and strip URL queries to keep inquiries private.
 - Inquiry conversion events fire in the existing submit handler after a successful save, not on the thank-you page; direct visits and refreshes must not count as leads.
 - Third-party product logos use original-color SVG assets with reserved dimensions and accessible product names; keep CamelTech’s own favicon unchanged to avoid confusing site identity.
+
+- Service offers and journey keys live in src/lib/services.ts, shared by homepage, service pages and review intake, to keep all personalized surfaces aligned.
+- Homepage path and scenario are allowlisted optional URL search state; generic visits never count as a selection, and Back/Forward must restore both.
+- Short consultation requests use request_id for idempotency and a nullable interest on contact_submissions, keeping old rows and legacy intake compatible; email statuses are recorded after saving.

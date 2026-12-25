@@ -16,6 +16,8 @@ function getPostHog() {
       disable_persistence: true,
       person_profiles: "never",
       autocapture: false,
+      enable_heatmaps: false,
+      capture_heatmaps: false,
       capture_pageview: false,
       capture_pageleave: false,
       capture_exceptions: false,
@@ -46,13 +48,22 @@ function getPostHog() {
 }
 
 // Analytics must never prevent a saved inquiry from reaching its confirmation.
-export async function capturePostHog(event: "$pageview" | "contact_form_submitted", pathname: string) {
+export type ButtonLocation = 'header' | 'hero' | 'selector' | 'panel' | 'calculator' | 'about' | 'closing' | 'service';
+export type AnalyticsEvent = '$pageview' | 'contact_form_submitted' | 'ai_path_selected' | 'demo_selected' | 'consultation_clicked';
+export function safeAnalyticsProperties(properties: Record<string, unknown>) {
+  const allowed: Record<string, string> = {};
+  const categories: Record<string, readonly string[]> = { path: ['curious','daily','all-in','unsure'], scenario: ['inquiries','invoices','reports','scheduling'], location: ['header','hero','selector','panel','calculator','about','closing','service'] };
+  for (const [key, values] of Object.entries(categories)) { const value=properties[key]; if(typeof value==='string' && values.includes(value)) allowed[key]=value; }
+  return allowed;
+}
+export async function capturePostHog(event: AnalyticsEvent, pathname: string, properties: Record<string, unknown> = {}) {
   if (typeof window === "undefined" || pathname.startsWith("/lovable/")) return;
   try {
     const posthog = await getPostHog();
     posthog?.capture(event, {
       $current_url: `${window.location.origin}${pathname}`,
       $pathname: pathname,
+      ...safeAnalyticsProperties(properties),
     });
   } catch {
     // Ad blockers and unavailable analytics do not affect the contact flow.

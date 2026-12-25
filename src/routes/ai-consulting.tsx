@@ -1,0 +1,10 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { ServicePage } from '@/components/service-page';
+import { services } from '@/lib/services';
+const service=services['curious'];
+export const Route=createFileRoute('/ai-consulting')({
+ staticData:{sitemap:true},
+ head:()=>({meta:[{title:`${service.name} — CamelTech`},{name:'description',content:service.pitch},{property:'og:title',content:`${service.name} — CamelTech`},{property:'og:description',content:service.pitch},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}],links:[{rel:'canonical',href:'https://cameltech.ai/ai-consulting'}]}),
+ component:Page,
+});
+function Page(){return <ServicePage path="curious"/>;}

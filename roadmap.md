@@ -17,3 +17,15 @@
 - [x] Update and verify the approved hero headline and supporting text, preserving the background.
 - [x] Simplify and center the hero, update consult wording, and verify desktop and phone layouts.
 - [x] Replace Before and after with the approved three-pillar What we do section and verify layout and links.
+
+
+## AI journey — Phase 1
+- [x] Add private consultation interest field without changing existing records.
+- [x] Create shared service copy, journey selector, personalized panel and four-scenario comparison.
+- [x] Create three service pages and short consultation page with existing email and tracking.
+- [x] Verify journey links, motion, keyboard, mobile, consultation save and delivery, calculator and sitemap.
+- [x] Finish tests and save Phase 1 for preview review (do not publish).
+
+## Waiting on owner review
+- [ ] Phase 2 resources and Phase 3 proof/scheduling/reporting wait for Phase 1 review.
+- [ ] Approved portrait and case studies, final service scopes/prices/support terms and calendar details.

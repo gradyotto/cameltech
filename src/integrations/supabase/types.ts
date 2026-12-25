@@ -27,6 +27,7 @@ export type Database = {
           employee_count: number | null
           example: string | null
           id: string
+          interest: string | null
           meeting_type: string | null
           message: string
           name: string
@@ -51,6 +52,7 @@ export type Database = {
           employee_count?: number | null
           example?: string | null
           id?: string
+          interest?: string | null
           meeting_type?: string | null
           message: string
           name: string
@@ -74,6 +76,7 @@ export type Database = {
           employee_count?: number | null
           example?: string | null
           id?: string
+          interest?: string | null
           meeting_type?: string | null
           message?: string
           name?: string

@@ -10,13 +10,32 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiConsultingRouteImport } from './routes/ai-consulting'
+import { Route as CustomAiDevelopmentRouteImport } from './routes/custom-ai-development'
+import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as WorkflowAutomationRouteImport } from './routes/workflow-automation'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiConsultingRoute = AiConsultingRouteImport.update({
+  id: '/ai-consulting',
+  path: '/ai-consulting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomAiDevelopmentRoute = CustomAiDevelopmentRouteImport.update({
+  id: '/custom-ai-development',
+  path: '/custom-ai-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -29,6 +48,11 @@ const ThankYouRoute = ThankYouRouteImport.update({
   path: '/thank-you',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkflowAutomationRoute = WorkflowAutomationRouteImport.update({
+  id: '/workflow-automation',
+  path: '/workflow-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -38,42 +62,76 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-consulting': typeof AiConsultingRoute
+  '/custom-ai-development': typeof CustomAiDevelopmentRoute
+  '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thank-you': typeof ThankYouRoute
+  '/workflow-automation': typeof WorkflowAutomationRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-consulting': typeof AiConsultingRoute
+  '/custom-ai-development': typeof CustomAiDevelopmentRoute
+  '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thank-you': typeof ThankYouRoute
+  '/workflow-automation': typeof WorkflowAutomationRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-consulting': typeof AiConsultingRoute
+  '/custom-ai-development': typeof CustomAiDevelopmentRoute
+  '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thank-you': typeof ThankYouRoute
+  '/workflow-automation': typeof WorkflowAutomationRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/sitemap.xml' | '/thank-you' | '/lovable/email/transactional/preview'
+    | '/'
+    | '/ai-consulting'
+    | '/custom-ai-development'
+    | '/review'
+    | '/sitemap.xml'
+    | '/thank-you'
+    | '/workflow-automation'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/sitemap.xml' | '/thank-you' | '/lovable/email/transactional/preview'
+    | '/'
+    | '/ai-consulting'
+    | '/custom-ai-development'
+    | '/review'
+    | '/sitemap.xml'
+    | '/thank-you'
+    | '/workflow-automation'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
+    | '/ai-consulting'
+    | '/custom-ai-development'
+    | '/review'
     | '/sitemap.xml'
     | '/thank-you'
+    | '/workflow-automation'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiConsultingRoute: typeof AiConsultingRoute
+  CustomAiDevelopmentRoute: typeof CustomAiDevelopmentRoute
+  ReviewRoute: typeof ReviewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ThankYouRoute: typeof ThankYouRoute
+  WorkflowAutomationRoute: typeof WorkflowAutomationRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -84,6 +142,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-consulting': {
+      id: '/ai-consulting'
+      path: '/ai-consulting'
+      fullPath: '/ai-consulting'
+      preLoaderRoute: typeof AiConsultingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom-ai-development': {
+      id: '/custom-ai-development'
+      path: '/custom-ai-development'
+      fullPath: '/custom-ai-development'
+      preLoaderRoute: typeof CustomAiDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -100,6 +179,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThankYouRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workflow-automation': {
+      id: '/workflow-automation'
+      path: '/workflow-automation'
+      fullPath: '/workflow-automation'
+      preLoaderRoute: typeof WorkflowAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -112,8 +198,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiConsultingRoute: AiConsultingRoute,
+  CustomAiDevelopmentRoute: CustomAiDevelopmentRoute,
+  ReviewRoute: ReviewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ThankYouRoute: ThankYouRoute,
+  WorkflowAutomationRoute: WorkflowAutomationRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
