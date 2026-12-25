@@ -13,6 +13,6 @@ export function JourneySelector({ selected, choose }: { selected: JourneyPath | 
       <span className="ct-pillar-text">{service.supporting}</span>
       <span className="ct-pillar-cta">{service.name} <ArrowRight size={17} aria-hidden="true"/></span>
     </button>; })}</div>
-    <p className="ct-unsure"><ConsultationLink location="selector">Not sure? Tell Grady what’s slowing you down.</ConsultationLink></p>
+    <p className="ct-unsure"><ConsultationLink location="selector">Not sure? Tell us what’s slowing you down.</ConsultationLink></p>
   </section>;
 }
