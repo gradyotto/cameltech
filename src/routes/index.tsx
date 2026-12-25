@@ -160,12 +160,11 @@ function Index() {
               <small>
                 <MapPin size={16} /> Phoenix, Arizona
               </small>
-              <h1>We put AI to work for your business</h1>
+              <h1>We make AI work for your business.</h1>
               <h2 className="ct-hero-description">
-                CamelTech gives small and growing businesses access to the same AI and automation
-                capabilities as larger companies. From customer communication to financial reporting,
-                we build practical solutions without the complexity or cost of an in-house technology
-                team.
+                Whether you're exploring AI for the first time, using it every day, or ready to
+                transform how your business operates, CamelTech meets you where you are and takes you
+                where you want to go.
               </h2>
               <a className="ct-btn" href="#contact">
                 Request a free consult <ArrowRight size={18} />
