@@ -32,6 +32,7 @@
 @theme inline {
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
+  --font-heading: Georgia, "Times New Roman", serif;
   --color-sky: var(--sky);
   --color-peach: var(--peach);
   --radius-sm: calc(var(--radius) - 4px);
@@ -161,6 +162,7 @@
     font-family: var(--font-sans);
   }
   h1, h2, h3 { font-family: var(--font-display); }
+  h1 { font-family: var(--font-heading); }
 }
 
 /* CamelTech journey — uses the existing Phoenix palette and font tokens. */
@@ -173,7 +175,7 @@
 .ct :is(a,button,summary,input):focus-visible{outline:3px solid var(--ring);outline-offset:5px}
 .ct small{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.6px}
 .ct h1,.ct h2,.ct h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.04em;line-height:1.12}
-.ct h1{font-size:clamp(40px,5.4vw,76px);margin:18px auto 24px;max-width:900px}
+.ct h1{font-family:var(--font-heading);font-size:clamp(40px,5.4vw,76px);margin:18px auto 24px;max-width:900px}
 .ct h2{font-size:clamp(32px,3.7vw,48px);margin:14px 0 24px}
 .ct h3{font-size:25px;margin:14px 0;letter-spacing:-.025em}
 .ct p{margin:0 0 22px}
