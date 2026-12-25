@@ -16,7 +16,7 @@ export const questions: Record<Interest, string> = {
 };
 export const services = {
   curious: {
-    label: 'Explore', title: 'Explore.', tagline: 'Learn how to use AI.', statement: 'Discover what AI can do for your business.',
+    label: 'Explore', title: 'Explore.', tagline: 'Learn how to use AI.', statement: 'I want to get started with AI.',
     supporting: 'You understand the potential of AI but aren’t sure where to start. We’ll identify opportunities, recommend the right tools and teach your team how to use them confidently.',
     leadMagnet: 'Free AI Readiness Assessment',
     offerings: ['AI opportunity assessments', 'AI strategy and roadmaps', 'AI tool selection', 'AI setup and configuration', 'Team training and workshops', 'AI adoption guidelines'],
@@ -28,7 +28,7 @@ export const services = {
     cta: 'Schedule a Free AI Consultation', faq: 'Do I need a paid AI account?', answer: 'We start with the tools you already use. Any new subscription is discussed and agreed with you first.',
   },
   daily: {
-    label: 'Automate', title: 'Automate.', tagline: 'Make AI work for you.', statement: 'Go beyond the prompt.',
+    label: 'Automate', title: 'Automate.', tagline: 'Make AI work for you.', statement: 'I want to do more with AI.',
     supporting: 'You’re already using AI regularly. We’ll connect your existing software, eliminate repetitive tasks and build automated workflows that give your team time back.',
     leadMagnet: 'Free Workflow Automation Audit',
     offerings: ['Workflow automation', 'Software integrations', 'Automated reporting', 'Document processing', 'Customer communication automation', 'Internal AI assistants'],
@@ -40,7 +40,7 @@ export const services = {
     cta: 'Discover What You Can Automate', faq: 'What if something goes wrong?', answer: 'A failed step goes to a named person for review, with clear retry instructions. A manual fallback keeps the work moving while the issue is resolved.',
   },
   'all-in': {
-    label: 'Build', title: 'Build.', tagline: 'Create technology unique to your business.', statement: 'Build the software your business needs.',
+    label: 'Build', title: 'Build.', tagline: 'Create technology unique to your business.', statement: 'I want to build an AI-first business.',
     supporting: 'You’re ready to go all-in on AI. We’ll develop custom applications, intelligent agents and interconnected systems designed around the way your business operates.',
     leadMagnet: 'Custom AI System Blueprint',
     offerings: ['Custom software development', 'AI agent development', 'Multi-agent systems', 'Custom business intelligence', 'Internal applications and portals', 'AI infrastructure and management'],
