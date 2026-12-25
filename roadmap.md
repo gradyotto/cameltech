@@ -29,3 +29,7 @@
 ## Waiting on owner review
 - [ ] Phase 2 resources and Phase 3 proof/scheduling/reporting wait for Phase 1 review.
 - [ ] Approved portrait and case studies, final service scopes/prices/support terms and calendar details.
+
+## Explore. Automate. Build.
+- [x] Rename the three pillars, redraw the chooser cards with custom illustrations and carry the names site-wide.
+- [x] Free offers are named and requested through the consultation (owner confirmed); working tools remain a later phase.

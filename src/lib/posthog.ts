@@ -54,6 +54,9 @@ export function safeAnalyticsProperties(properties: Record<string, unknown>) {
   const allowed: Record<string, string> = {};
   const categories: Record<string, readonly string[]> = { path: ['curious','daily','all-in','unsure'], scenario: ['inquiries','invoices','reports','scheduling'], location: ['header','hero','selector','panel','calculator','about','closing','service'] };
   for (const [key, values] of Object.entries(categories)) { const value=properties[key]; if(typeof value==='string' && values.includes(value)) allowed[key]=value; }
+  // Friendly pillar name alongside the stable path key, for selection and saved-request reports.
+  const pillar={curious:'explore',daily:'automate','all-in':'build'}[allowed['path']??''];
+  if(pillar) allowed['pillar']=pillar;
   return allowed;
 }
 export async function capturePostHog(event: AnalyticsEvent, pathname: string, properties: Record<string, unknown> = {}) {

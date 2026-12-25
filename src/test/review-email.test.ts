@@ -9,7 +9,7 @@ describe('saved consultation email behavior',()=>{
   const log=vi.spyOn(console,'error').mockImplementation(()=>{});
   await expect(sendReviewEmails('saved-id',{name:'Test',email:'test@example.com',interest:'daily',answer:'Task',website:'',requestId:'11111111-1111-4111-8111-111111111111'})).resolves.toBeUndefined();
   expect(mocks.update).toHaveBeenCalledWith({notification_status:'failed',confirmation_status:'sent'});
-  expect(mocks.send).toHaveBeenCalledWith('contact-notification','grady@cameltech.ai',expect.objectContaining({templateData:expect.objectContaining({interest:'Workflow Automation',message:'Task'}),idempotencyKey:'contact-notification-saved-id'}));
+  expect(mocks.send).toHaveBeenCalledWith('contact-notification','grady@cameltech.ai',expect.objectContaining({templateData:expect.objectContaining({interest:'Automate · Automation & Integration',message:'Task'}),idempotencyKey:'contact-notification-saved-id'}));
   log.mockRestore();
  });
 });
