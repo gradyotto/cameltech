@@ -1,127 +1,183 @@
-# Plan: Evolve CamelTech around discovery, paid audits, builds and ongoing support
+# Revised plan: Focus CamelTech on named buyers, one Operations Review and booked discovery calls
 
-Apply the article’s relevant ideas while keeping CamelTech’s audience broad for now and preserving **Explore. Automate. Build.** as the site’s organizing framework. The free consultation remains the primary call to action; a paid audit is proposed only after discovery when there is a fit. Nothing is published until the owner reviews the preview.
+Target home service companies, trades/contractors and professional service firms. Other businesses can still book a call, but the site speaks directly to these three groups. The primary journey is **free 20-minute call → paid Operations Review → build → training and recommended ongoing support**.
 
-## 1. Refocus the homepage on business problems and outcomes
+Preserve the Phoenix-inspired branding, existing storage and email delivery, privacy-conscious analytics, short consultation form, spam protection, duplicate prevention and noindex thank-you page. No invented proof, testimonials, client logos, revenue claims or public dollar prices. Nothing is published until the owner reviews the preview and supplies the real booking link.
 
-- Rewrite the opening copy around costly manual work, missed follow-up, disconnected systems and team adoption rather than AI technology alone. Keep the audience broad; do not introduce an industry niche or the article’s $2M-revenue threshold.
-- Keep “Phoenix, AZ,” the Phoenix artwork and the primary **“Request a free consult”** button.
-- Add a concise engagement path near the opening or service panel:
-  1. **Free discovery** — understand the problem and whether CamelTech can help.
-  2. **Paid audit when there is a fit** — interview the people doing the work, map the process and quantify the opportunity.
-  3. **Build, train and support** — deliver in phases, train the team and provide ongoing reporting and support.
-- Keep the Explore / Automate / Build selector as the centerpiece. Update its panels so each path explains the business problems it solves, the paid second step and what happens after delivery.
-- Replace the current generic process explanation with the clearer discovery → audit → delivery → adoption sequence, while retaining the friendly, non-technical tone.
+## 1. Homepage
 
-## 2. Turn the three free offers into clearly scoped paid second steps
+Use this section order:
 
-The consultation stays free. The three offers currently presented as free become paid engagements proposed after that consultation.
+### Header
+- Logo, How it works, Home services, About and FAQ.
+- Primary button: **“Book a call.”**
 
-| Path | Proposed paid second step | What the site should say it delivers |
-| --- | --- | --- |
-| Explore | **AI Opportunity Audit** | Interviews with the people doing the work, a prioritized opportunity map, tool and readiness recommendations, and a practical training or adoption plan. |
-| Automate | **Workflow Automation Audit** | A map of one recurring process, its current time or cost, tool and access requirements, approval points, and a fixed-scope pilot proposal. |
-| Build | **Custom AI System Blueprint** | Stakeholder interviews, data and access mapping, a prototype or high-value workflow design, phased build recommendations, and a training and support plan. |
+### Hero
+- Eyebrow: **“AI help for home service companies, contractors and professional firms · Phoenix, AZ”**
+- Headline: **“Stop losing work to follow-ups nobody had time for.”**
+- Supporting text: **“We find the manual work slowing your team down (open estimates, invoice entry, scheduling, reporting) and build systems that handle it inside the tools you already use. Your team stays in control of every message.”**
+- Primary CTA: **“Book a 20-minute call”** using `BOOKING_URL`.
+- Secondary CTA: **“See how it works”** linking to `#how-it-works`.
+- Keep the Phoenix artwork and give the logo and hero/demo media explicit dimensions to prevent layout movement.
 
-- Remove “free” from these three offers wherever they appear.
-- Keep the final names and scopes subject to owner approval before implementation.
-- Do not copy the article’s $3K–$15K audit prices, $30K build floor, maintenance prices or revenue claims onto the site.
+### Three problem cards
+Lead with the buyer’s problems rather than AI maturity:
 
-## 3. Restructure the three service pages around the engagement model
+1. **“Quotes go cold after the site visit.”** Automatic, approved follow-up on every open estimate.
+2. **“Someone spends hours typing invoices and bills into QuickBooks.”** Document intake that reads and enters them for review.
+3. **“Nobody knows the numbers until the end of the month.”** A live dashboard pulled from the tools they already use.
 
-Keep `/ai-consulting`, `/workflow-automation` and `/custom-ai-development` and their current branding, but give each page the same clear structure:
+### Proof
+- Reserve one result card for a real client result, number and permission.
+- Keep any placeholder clearly marked and hidden from production. Do not show sample proof publicly.
 
-1. The operational problem and desired outcome.
-2. Who the service is for, without choosing an industry.
-3. What the free discovery call accomplishes.
-4. What the paid audit or blueprint includes.
-5. What a build or implementation includes.
-6. How the team is trained and supported.
-7. Scope boundaries, FAQs and the free-consultation call to action.
+### How it works (`#how-it-works`)
+1. **Free 20-minute call.** We talk through the problem and whether we can help. No pitch deck.
+2. **Paid Operations Review (2–3 weeks).** We interview the people who do the work, map the process and put a yearly cost on the manual work. You get a prioritized build plan with a fixed price.
+3. **Build.** Delivered in phases—data, then automations, then AI where it helps, then the screens your team uses—with progress shown every week.
+4. **Train and support.** Your team is trained on everything we build. Ongoing support includes a monthly report showing hours saved.
 
-Path-specific changes:
+Add: **“Every project includes training for your team.”**
 
-- **Explore:** Emphasize training, advisory support, adoption guidelines and help for teams that want to build some things themselves.
-- **Automate:** Emphasize connecting data and existing tools, automating rule-based steps first, keeping approvals with people, and providing alerts and manual fallbacks.
-- **Build:** Present delivery in phases: data → automations → agents where useful → interface → team adoption → documented handoff.
-- **Automate and Build:** Add an “After launch” section covering reporting, maintenance and recurring team training. Do not call maintenance mandatory or quote a term until the owner approves those terms.
+### What we build
+- Move Explore / Automate / Build below the problem and process sections; it is no longer the homepage centerpiece.
+- Reframe the three paths as possible outcomes of an Operations Review: training and advisory, workflow automation and custom AI systems.
+- Keep links to the three existing service pages. Simplify or retire the interactive selector and personalized service panel if they no longer fit this structure.
 
-## 4. Add one supporting audit page
+### Savings calculator
+- Keep the calculator and frame it as **“What is this costing you a year?”**
+- Treat the result as the estimated cost of the manual problem, not a promised return or guaranteed saving.
+- CTA: **“Talk through your numbers”** using `BOOKING_URL`.
 
-Create `/ai-audit` as a supporting page, linked from the service panels, service pages and FAQ—not as the main homepage call to action.
+### About Grady
+Use:
+
+> “Hi, I'm Grady. I've spent about seven years building tools and scaling operations inside high-growth startups: I scaled a delivery operation 8x, from 300 to 2,500+ orders a day, and rolled out reporting across every business unit at a distribution company. I work in SQL, Python and modern AI tools, and I run my own AI assistants day to day. CamelTech is how I bring that to service businesses in Phoenix and beyond.”
+
+Do not name past employers or their industry. Keep the surrounding copy consistent with a solo founder rather than a team.
+
+### Tools we work with
+- Restore the product-logo strip using the six saved authentic product logos. Keep their original colors, reserved dimensions and accessible product names.
+
+### FAQ
+Add or update:
+
+- **“What does it cost?”** The first call is free. The Operations Review and any build are fixed-price, agreed before we start, so there are no surprise invoices.
+- **“We're already trying to build AI stuff ourselves.”** Great, we can help. We'll map where it pays off, set guardrails, train your team, and make sure someone owns and maintains what gets built.
+- **“Do we have to switch software?”** No. We build inside the tools you already use.
+- **“Who is this for?”** Home service companies, trades and contractors, and professional service firms. If you're something else, book a call anyway.
+
+### Closing CTA
+- **“Book a 20-minute call”** plus **“Prefer to write? Send a note”** linking to the consultation form.
+
+## 2. Operations Review page (`/operations-review`)
+
+Create one shared paid-offer page, replacing the previously proposed `/ai-audit` and all path-specific audits.
 
 Include:
 
-- Why an audit follows a successful discovery call.
-- Who is involved and why the people doing the work are interviewed.
-- What CamelTech reviews: process, tools, data, access, approvals, time and cost.
-- What the client receives: a process map, prioritized recommendations, a phased proposal and a training/support plan.
-- What happens next: the client can review the proposal before approving any build.
-- A **“Request a free consult”** call to action.
+- Why a review comes before a build: you should not pay to automate the wrong thing.
+- Who we talk to: the people doing the work, not just the owner.
+- What we look at: process, tools, data, approvals, time and cost.
+- What you get: a process map, the yearly cost of the manual work, a prioritized build plan with a fixed price, and a training and support plan.
+- What happens next: you decide whether to build; the review is useful on its own.
+- Price line: **“Fixed price, agreed before we start.”** No dollar figures yet.
+- CTA: **“Book a 20-minute call.”**
 
-Do not add online checkout, a calendar or a public price in this phase.
+Link it from How it works, all three service pages, `/home-services` and the FAQ. Add its title, description, canonical tag and sitemap entry.
 
-## 5. Improve consultation qualification without restoring a long form
+## 3. Home services landing page (`/home-services`)
 
-- Keep the current short consultation page and its name, email, interest and problem-description fields.
-- Add **company name** and an optional **company size** field to help Grady prepare. Do not use revenue as a hard qualification gate while the audience remains broad.
-- Tailor the existing problem prompt to ask for the task’s frequency, time involved and current tools where relevant, rather than adding many separate questions.
-- Update the thank-you page to explain that Grady will email to arrange the discovery call and may recommend a paid audit if there is a fit.
+Create a focused outreach destination with:
+
+- Hero: **“Every open estimate gets followed up, without anyone remembering to.”**
+- Supporting text: **“For HVAC, plumbing, electrical, roofing, landscaping and other home service companies. Built into the CRM or field service software you already use (Jobber, Housecall Pro, ServiceTitan, QuickBooks).”**
+- Problems in the buyer’s words: quotes dying after the visit, missed callbacks, office staff retyping job and invoice data, and no view of close rate by technician or job type.
+- What we build: estimate follow-up sequences the office approves, missed-call text-back, job and invoice entry, and a simple close-rate and revenue dashboard.
+- The same four-step process as the homepage, linking to `/operations-review`.
+- A proof area that remains hidden in production until a real result and permission are supplied.
+- FAQs: **“Do I need new software?”**, **“Will it text customers without us knowing?”** and **“How long does it take?”** Use the approved review timing and do not invent a build duration.
+- CTA: **“Book a 20-minute call.”**
+- Its own title, description, canonical tag and sitemap entry.
+
+## 4. Service pages
+
+Keep `/ai-consulting`, `/workflow-automation` and `/custom-ai-development`.
+
+Give each page this structure:
+
+1. Operational problem and desired outcome.
+2. Who the service is for.
+3. What the free 20-minute call accomplishes.
+4. The shared **Operations Review**, linking to `/operations-review`.
+5. What a build or implementation includes.
+6. How the team is trained and supported.
+7. Scope boundaries, FAQs and the booking CTA.
+
+Use examples from home services, trades and professional firms: estimate follow-up, invoice entry, bid preparation, client intake and document collection. Describe after-launch support as **recommended**, with monthly reporting on hours saved and ongoing team training. Do not call it mandatory or quote terms until the owner confirms them.
+
+## 5. Consultation form, thank-you page and emails
+
+- Keep the short form with name, email, interest and problem description.
+- Add company name, optional company size and an **Industry** select: Home services / Trades & construction / Professional services / Other.
+- Tailor the problem prompt to ask about frequency, time involved and current tools where relevant.
+- Keep the form as the secondary option to booking: **“Prefer to write? Send a note.”**
+- Update the thank-you page and confirmation email with: **“Want to skip the back-and-forth? Grab a time here.”** Link to `BOOKING_URL`.
 - Carry the new fields into Grady’s notification email and the submitter’s confirmation.
-- Preserve the existing private storage, email delivery, spam protection, duplicate prevention and noindex thank-you page.
+- Preserve private storage, email delivery, spam protection, duplicate prevention and the noindex thank-you page.
 
-## 6. Use the calculator and proof more carefully
+## 6. Cleanup and SEO
 
-- Keep the savings calculator, but frame its result as the **estimated cost of the manual problem**, not a promised return or guaranteed saving.
-- Use its call to action to start a free discovery conversation about the visitor’s numbers.
-- Keep current examples labelled as samples. Add a real case study only after the owner supplies a real result, a measurable number and permission to publish it.
-- Do not add invented client logos, testimonials, revenue claims or “typical results.”
-- Do not build industry-specific campaign pages yet. If a niche is chosen later, add one focused landing page and a matching demonstration at that time.
+- Remove the “Edit with Lovable” badge if the available publish settings allow it.
+- Replace Lovable author and Twitter metadata with CamelTech’s.
+- Ensure every public page has a canonical tag.
+- Homepage title: **“CamelTech | AI automation for home service, trade and professional firms in Phoenix.”** Update the description to match.
+- Keep the thank-you page out of the sitemap and search results.
+- Give the logo and hero/demo media explicit dimensions to reduce layout shift.
 
-## 7. Measure the new funnel without collecting private answers
+## 7. Analytics
 
-- Keep the existing privacy-conscious page and consultation tracking.
-- Add allowlisted events for audit-page engagement and audit-related consultation clicks, using only path, service and button location.
-- Never send company names, company size, free-text answers or estimated problem costs to analytics.
-- Leave audit proposals, audit sales, build sales and support renewals as a later owner-only reporting phase; do not imply the public site can measure those offline stages automatically.
+- Keep the existing privacy-safe, allowlisted approach.
+- Add `booking_click` with allowlisted locations: hero, how-it-works, calculator, closing, home-services and operations-review.
+- Record `/home-services` and `/operations-review` page views through the existing pageview handling.
+- Never send form contents, company details, free-text answers or calculator values to analytics.
 
 ## Implementation order
 
-1. Confirm the audit names, deliverables and whether support terms or prices should be public.
-2. Update the shared service content, homepage panels and three service pages.
-3. Add `/ai-audit` and connect it to the existing navigation, sitemap and consultation calls to action.
-4. Update the consultation form, thank-you expectations and both email templates.
-5. Adjust the calculator wording and add the allowlisted analytics events.
-6. Run the full test and browser checks, then provide a preview for owner review. Do not publish.
-
-## Decisions still needed before the related copy goes live
-
-- Final audit names, scope and expected duration.
-- Whether prices appear publicly or are discussed only after discovery.
-- Whether ongoing maintenance is required or optional, and its actual terms.
-- A real result and permission before adding a case study.
-- Calendar details if scheduling is added later.
-
-Unanswered items stay out of the public copy: no prices, no mandatory-maintenance claim, no client proof and no booking promise.
-
-## Checks before handover
-
-- All three selector paths and panels show the correct paid second step and no outdated “free” offer wording.
-- The homepage, all three service pages and `/ai-audit` work on desktop and phone, with keyboard navigation and reduced-motion behavior intact.
-- Every call to action still opens the free consultation with the correct interest selected.
-- The consultation form validates, saves once, sends the expected emails and preserves existing submissions.
-- The thank-you page explains the next steps without confirming an appointment.
-- The calculator remains clearly labelled as an estimate.
-- Sitemap, page titles, descriptions and canonical links include the new audit page; the thank-you page remains excluded.
-- Back/Forward, old homepage anchors and existing service URLs continue to work.
-- Existing tests pass, with new tests for the revised form schema, audit-page routing and analytics allowlist.
+1. Update `src/lib/services.ts` with `BOOKING_URL`, one Operations Review definition and reframed path content.
+2. Rebuild the homepage in the new section order, including problem cards, How it works, About, FAQ, the lower “What we build” section and the restored logo strip.
+3. Add `/operations-review` and `/home-services` with metadata and sitemap entries.
+4. Update the three service pages to use the shared Operations Review.
+5. Update the form, thank-you page and email templates.
+6. Update calculator copy, metadata, cleanup and analytics.
+7. Run tests and browser checks on desktop and phone, then provide a preview. Do not publish.
 
 ## Technical details
 
-- Update shared offer content in `src/lib/services.ts` so the homepage, service pages, consultation form and emails stay aligned.
-- Update `src/routes/index.tsx`, `src/components/journey-selector.tsx`, `src/components/service-panel.tsx`, `src/components/service-page.tsx` and `src/components/savings-calculator.tsx`.
-- Add `src/routes/ai-audit.tsx` with `head()`, canonical metadata and an explicit sitemap decision.
+- Define `BOOKING_URL` once in `src/lib/services.ts`; use it for every booking CTA and email link. A placeholder may be used in preview, but publishing waits for the real Cal.com link.
+- Update `src/routes/index.tsx`, `src/components/journey-selector.tsx`, `src/components/service-panel.tsx`, `src/components/service-page.tsx` and `src/components/savings-calculator.tsx` as needed by the new structure.
+- Add `src/routes/operations-review.tsx` and `src/routes/home-services.tsx` with `head()`, canonical metadata and explicit sitemap decisions.
 - Update `src/components/review-form.tsx`, `src/routes/review.tsx`, `src/routes/thank-you.tsx`, `src/lib/contact-schema.ts` and the existing contact email templates.
 - Reuse the existing contact-submission storage and inspect its current columns before adding qualification fields; avoid a migration if suitable nullable fields already exist.
 - Extend `src/lib/posthog.ts` only with allowlisted event and property values.
-- No payment integration, scheduling integration or public sales dashboard is included in this phase.
+- No payment integration or public sales dashboard is included.
+
+## Checks before handover
+
+- The homepage names the three buyer groups, leads with problems and uses the new booking CTA.
+- Explore / Automate / Build is no longer the centerpiece and all three service links still work.
+- `/operations-review` and `/home-services` render correctly and appear in the sitemap.
+- Every booking CTA uses the shared booking constant; no placeholder link is presented as a real booking page.
+- The restored product logos load without layout shift on desktop and phone.
+- The form validates, saves once, includes industry and company details in emails, and preserves existing submissions.
+- The thank-you page and confirmation email offer the booking link without confirming an appointment.
+- No sample proof, unsupported price, mandatory-support claim or invented testimonial appears publicly.
+- Existing tests pass, with new tests for the revised form schema, new routes, booking analytics and sitemap entries.
+- Back/Forward, old homepage anchors, keyboard navigation and reduced-motion behavior continue to work.
+
+## Still waiting on the owner
+
+- The real Cal.com link.
+- One real result with a number and permission to publish it.
+- Whether to show any prices; default is no dollar figures and “fixed price agreed before we start.”
+- Final support terms.
