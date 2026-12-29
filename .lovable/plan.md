@@ -14,8 +14,8 @@ Use this section order:
 
 ### Hero
 - Eyebrow: **“AI help for home service companies, contractors and professional firms · Phoenix, AZ”**
-- Headline: **“Stop losing work to follow-ups nobody had time for.”**
-- Supporting text: **“We find the manual work slowing your team down (open estimates, invoice entry, scheduling, reporting) and build systems that handle it inside the tools you already use. Your team stays in control of every message.”**
+- Headline: **“We make AI work for your business.”**
+- Supporting text: **“Whether you're exploring AI for the first time, using it every day, or ready to transform how your business operates, CamelTech meets you where you are and takes you where you want to go.”**
 - Primary CTA: **“Book a 20-minute call”** using `BOOKING_URL`.
 - Secondary CTA: **“See how it works”** linking to `#how-it-works`.
 - Keep the Phoenix artwork and give the logo and hero/demo media explicit dimensions to prevent layout movement.
