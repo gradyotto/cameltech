@@ -21,11 +21,7 @@ Use this section order:
 - Keep the Phoenix artwork and give the logo and hero/demo media explicit dimensions to prevent layout movement.
 
 ### Three problem cards
-Lead with the buyer’s problems rather than AI maturity:
-
-1. **“Quotes go cold after the site visit.”** Automatic, approved follow-up on every open estimate.
-2. **“Someone spends hours typing invoices and bills into QuickBooks.”** Document intake that reads and enters them for review.
-3. **“Nobody knows the numbers until the end of the month.”** A live dashboard pulled from the tools they already use.
+Keep the existing Explore / Automate / Build AI-maturity cards instead of introducing the three proposed problem cards. Their placement is covered in “What we build” below.
 
 ### Proof
 - Reserve one result card for a real client result, number and permission.
