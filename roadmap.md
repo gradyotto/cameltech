@@ -33,3 +33,11 @@
 ## Explore. Automate. Build.
 - [x] Rename the three pillars, redraw the chooser cards with custom illustrations and carry the names site-wide.
 - [x] Free offers are named and requested through the consultation (owner confirmed); working tools remain a later phase.
+
+## Operations Review repositioning
+- [x] Add one shared Operations Review, booking-first CTAs and the new homepage structure.
+- [x] Add /operations-review and /home-services, update service pages and restore the product logo strip.
+- [x] Add company and industry fields to the existing consultation flow without a database migration.
+- [x] Verify the full preview, tests, saved request and email delivery.
+- [ ] Replace the placeholder booking URL with the owner's real Cal.com link before publishing.
+- [ ] Add real proof only after the owner supplies a result, number and permission.

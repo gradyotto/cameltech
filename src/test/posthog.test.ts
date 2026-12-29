@@ -41,3 +41,14 @@ describe("PostHog", () => {
     await expect(capturePostHog("contact_form_submitted", "/")).resolves.toBeUndefined();
   });
 });
+describe("Booking analytics", () => {
+  it("captures only the allowlisted booking location", async () => {
+    const { capturePostHog } = await import("@/lib/posthog");
+    await capturePostHog("booking_click", "/home-services", { location: "home-services", answer: "private" });
+    expect(sdk.capture).toHaveBeenCalledWith("booking_click", {
+      $current_url: `${window.location.origin}/home-services`,
+      $pathname: "/home-services",
+      location: "home-services",
+    });
+  });
+});

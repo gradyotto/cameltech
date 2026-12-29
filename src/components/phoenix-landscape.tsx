@@ -1,5 +1,5 @@
 export function PhoenixLandscape() { return (
-          <svg aria-hidden="true" viewBox="0 0 1440 155" preserveAspectRatio="none">
+          <svg aria-hidden="true" viewBox="0 0 1440 155" width="1440" height="155" preserveAspectRatio="none">
             <circle cx="310" cy="117" r="74" fill="#ffca87" />
             <path
               fill="#f1c3a4"

@@ -14,7 +14,7 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
-  it.each(['/ai-consulting','/workflow-automation','/custom-ai-development','/review'] as const)('registers %s in the sitemap', path => {
+  it.each(['/ai-consulting','/workflow-automation','/custom-ai-development','/operations-review','/home-services','/review'] as const)('registers %s in the sitemap', path => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
     expect(router.routesById[path].options.staticData?.sitemap).toBe(true);

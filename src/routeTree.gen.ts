@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiConsultingRouteImport } from './routes/ai-consulting'
 import { Route as CustomAiDevelopmentRouteImport } from './routes/custom-ai-development'
+import { Route as HomeServicesRouteImport } from './routes/home-services'
+import { Route as OperationsReviewRouteImport } from './routes/operations-review'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
@@ -31,6 +33,16 @@ const AiConsultingRoute = AiConsultingRouteImport.update({
 const CustomAiDevelopmentRoute = CustomAiDevelopmentRouteImport.update({
   id: '/custom-ai-development',
   path: '/custom-ai-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeServicesRoute = HomeServicesRouteImport.update({
+  id: '/home-services',
+  path: '/home-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OperationsReviewRoute = OperationsReviewRouteImport.update({
+  id: '/operations-review',
+  path: '/operations-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewRoute = ReviewRouteImport.update({
@@ -64,6 +76,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-consulting': typeof AiConsultingRoute
   '/custom-ai-development': typeof CustomAiDevelopmentRoute
+  '/home-services': typeof HomeServicesRoute
+  '/operations-review': typeof OperationsReviewRoute
   '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thank-you': typeof ThankYouRoute
@@ -74,6 +88,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-consulting': typeof AiConsultingRoute
   '/custom-ai-development': typeof CustomAiDevelopmentRoute
+  '/home-services': typeof HomeServicesRoute
+  '/operations-review': typeof OperationsReviewRoute
   '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thank-you': typeof ThankYouRoute
@@ -85,6 +101,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/ai-consulting': typeof AiConsultingRoute
   '/custom-ai-development': typeof CustomAiDevelopmentRoute
+  '/home-services': typeof HomeServicesRoute
+  '/operations-review': typeof OperationsReviewRoute
   '/review': typeof ReviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thank-you': typeof ThankYouRoute
@@ -97,6 +115,8 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-consulting'
     | '/custom-ai-development'
+    | '/home-services'
+    | '/operations-review'
     | '/review'
     | '/sitemap.xml'
     | '/thank-you'
@@ -107,6 +127,8 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-consulting'
     | '/custom-ai-development'
+    | '/home-services'
+    | '/operations-review'
     | '/review'
     | '/sitemap.xml'
     | '/thank-you'
@@ -117,6 +139,8 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-consulting'
     | '/custom-ai-development'
+    | '/home-services'
+    | '/operations-review'
     | '/review'
     | '/sitemap.xml'
     | '/thank-you'
@@ -128,6 +152,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiConsultingRoute: typeof AiConsultingRoute
   CustomAiDevelopmentRoute: typeof CustomAiDevelopmentRoute
+  HomeServicesRoute: typeof HomeServicesRoute
+  OperationsReviewRoute: typeof OperationsReviewRoute
   ReviewRoute: typeof ReviewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ThankYouRoute: typeof ThankYouRoute
@@ -156,6 +182,20 @@ declare module '@tanstack/react-router' {
       path: '/custom-ai-development'
       fullPath: '/custom-ai-development'
       preLoaderRoute: typeof CustomAiDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home-services': {
+      id: '/home-services'
+      path: '/home-services'
+      fullPath: '/home-services'
+      preLoaderRoute: typeof HomeServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations-review': {
+      id: '/operations-review'
+      path: '/operations-review'
+      fullPath: '/operations-review'
+      preLoaderRoute: typeof OperationsReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review': {
@@ -200,6 +240,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiConsultingRoute: AiConsultingRoute,
   CustomAiDevelopmentRoute: CustomAiDevelopmentRoute,
+  HomeServicesRoute: HomeServicesRoute,
+  OperationsReviewRoute: OperationsReviewRoute,
   ReviewRoute: ReviewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ThankYouRoute: ThankYouRoute,

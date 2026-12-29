@@ -39,5 +39,5 @@ use the editor.
 - Third-party product logos use original-color SVG assets with reserved dimensions and accessible product names; keep CamelTech’s own favicon unchanged to avoid confusing site identity.
 
 - Service offers and journey keys live in src/lib/services.ts, shared by homepage, service pages and review intake, to keep all personalized surfaces aligned.
-- Homepage path and scenario are allowlisted optional URL search state; generic visits never count as a selection, and Back/Forward must restore both.
+- Booking CTAs use the shared BOOKING_URL and BookingLink; the placeholder Cal.com URL must be replaced before publishing. Why: keep every booking destination and its tracking consistent.
 - Short consultation requests use request_id for idempotency and a nullable interest on contact_submissions, keeping old rows and legacy intake compatible; email statuses are recorded after saving.

@@ -48,11 +48,11 @@ function getPostHog() {
 }
 
 // Analytics must never prevent a saved inquiry from reaching its confirmation.
-export type ButtonLocation = 'header' | 'hero' | 'selector' | 'panel' | 'calculator' | 'about' | 'closing' | 'service';
-export type AnalyticsEvent = '$pageview' | 'contact_form_submitted' | 'ai_path_selected' | 'demo_selected' | 'consultation_clicked';
+export type ButtonLocation = 'header' | 'hero' | 'selector' | 'panel' | 'calculator' | 'about' | 'closing' | 'service' | 'how-it-works' | 'home-services' | 'operations-review' | 'review';
+export type AnalyticsEvent = '$pageview' | 'contact_form_submitted' | 'ai_path_selected' | 'demo_selected' | 'consultation_clicked' | 'booking_click';
 export function safeAnalyticsProperties(properties: Record<string, unknown>) {
   const allowed: Record<string, string> = {};
-  const categories: Record<string, readonly string[]> = { path: ['curious','daily','all-in','unsure'], scenario: ['inquiries','invoices','reports','scheduling'], location: ['header','hero','selector','panel','calculator','about','closing','service'] };
+  const categories: Record<string, readonly string[]> = { path: ['curious','daily','all-in','unsure'], scenario: ['inquiries','invoices','reports','scheduling'], location: ['header','hero','selector','panel','calculator','about','closing','service','how-it-works','home-services','operations-review','review'] };
   for (const [key, values] of Object.entries(categories)) { const value=properties[key]; if(typeof value==='string' && values.includes(value)) allowed[key]=value; }
   // Friendly pillar name alongside the stable path key, for selection and saved-request reports.
   const pillar={curious:'explore',daily:'automate','all-in':'build'}[allowed['path']??''];

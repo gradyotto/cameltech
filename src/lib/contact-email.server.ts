@@ -15,12 +15,8 @@ export async function sendContactEmails(id: string, data: ContactInput) {
     message: data.message,
   };
   const sends = [
-    sendTemplateEmail("contact-notification", "grady@cameltech.ai", {
-      templateData, idempotencyKey: `contact-notification-${id}`, replyTo: data.email,
-    }),
-    sendTemplateEmail("contact-confirmation", data.email, {
-      templateData, idempotencyKey: `contact-confirmation-${id}`,
-    }),
+    sendTemplateEmail("contact-notification", "grady@cameltech.ai", { templateData, idempotencyKey: `contact-notification-${id}`, replyTo: data.email }),
+    sendTemplateEmail("contact-confirmation", data.email, { templateData, idempotencyKey: `contact-confirmation-${id}` }),
   ];
   for (const result of await Promise.allSettled(sends)) {
     if (result.status === "rejected") console.error("[contact email] send failed", result.reason);
@@ -29,8 +25,8 @@ export async function sendContactEmails(id: string, data: ContactInput) {
 
 export async function sendReviewEmails(id: string, data: import('./contact-schema').ReviewInput) {
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
- const {serviceTitle}=await import('./services');
- const templateData={name:data.name,email:data.email,interest:data.interest==='unsure'?'Help me decide':serviceTitle(data.interest),message:data.answer};
+ const {serviceTitle,industryLabels,BOOKING_URL}=await import('./services');
+ const templateData={name:data.name,email:data.email,businessName:data.businessName,businessType:industryLabels[data.industry],employeeCount:data.employeeCount,interest:data.interest==='unsure'?'Help me decide':serviceTitle(data.interest),message:data.answer,bookingUrl:BOOKING_URL};
  const results=await Promise.allSettled([
   sendTemplateEmail('contact-notification','grady@cameltech.ai',{templateData,idempotencyKey:`contact-notification-${id}`,replyTo:data.email}),
   sendTemplateEmail('contact-confirmation',data.email,{templateData,idempotencyKey:`contact-confirmation-${id}`}),

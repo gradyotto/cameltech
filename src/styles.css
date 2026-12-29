@@ -327,3 +327,17 @@
 @media(prefers-reduced-motion:reduce){.ct-pillar,.ct-pillar-cta svg,.pa-bulb,.pa-node,.pa-spark{transition:none}.ct-pillar:hover,.ct-pillar:focus-visible{transform:none}}
 @media(max-width:950px){.ct-paths{grid-template-columns:1fr}.ct-pillar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:22px}.ct-pillar-art{grid-column:2;grid-row:1/3;width:104px;height:72px;margin:0;align-self:center}.ct-pillar-title{grid-column:1}.ct-pillar-sub{grid-column:1;margin-bottom:10px}.ct-pillar-text,.ct-pillar-cta{grid-column:1/-1}.ct-pillar-text{margin-bottom:16px}.ct-pillar-check{top:12px;right:12px;width:24px;height:24px}.ct .ct-offerings-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ct .ct-offerings-list{grid-template-columns:1fr}.ct-pillar:hover{transform:none}}
+
+/* Operations Review positioning */
+.ct a.ct-pillar{color:var(--foreground);font-weight:400;text-decoration:none}
+.ct a.ct-pillar:hover{text-decoration:none}
+.ct-how li{align-items:flex-start}
+.ct-how li>div{min-width:0}
+.ct-how h3{font-size:22px}
+.ct-how li p{margin:8px 0 0;color:var(--muted-foreground);font-size:15px}
+.ct-how>div>p{color:var(--muted-foreground)}
+.ct-tool-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:center}
+.ct-tool-list>div{display:flex;align-items:center;justify-content:center;height:76px;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.ct-tool-list img{display:block;width:120px;height:36px;object-fit:contain}
+@media(max-width:950px){.ct-tool-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ct-tool-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-tool-list>div{height:66px;padding:12px}}

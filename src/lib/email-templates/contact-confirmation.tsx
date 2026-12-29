@@ -3,9 +3,9 @@ import { Body, Container, Head, Heading, Html, Preview, Text } from "@react-emai
 import type { TemplateEntry } from "./registry";
 import { brand, container, h1, main, text } from "./styles";
 
-interface Props { name?: string; interest?: string; message?: string }
+interface Props { name?: string; interest?: string; message?: string; bookingUrl?: string }
 
-const Email = ({ name, interest, message }: Props) => (
+const Email = ({ name, interest, message, bookingUrl }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>Thanks for reaching out to CamelTech</Preview>
@@ -14,7 +14,8 @@ const Email = ({ name, interest, message }: Props) => (
         <Text style={brand}>CAMELTECH</Text>
         <Heading style={h1}>{name ? `Thanks, ${name}!` : "Thanks for reaching out!"}</Heading>
         <Text style={text}>We got your message and we're looking forward to learning about your business.</Text>
-        <Text style={text}>Grady will email you to find a time for your free 30-minute consultation — in person around Phoenix or by video.</Text>
+        <Text style={text}>Grady will email you to follow up about your note.</Text>
+        {bookingUrl && <Text style={text}>Want to skip the back-and-forth? <a href={bookingUrl}>Grab a time here</a> for a free 20-minute call.</Text>}
         <Text style={text}>— Grady, CamelTech</Text>
         {interest && <Text style={text}>Your interest: {interest}</Text>}
         {message && <Text style={text}>Your goal: {message}</Text>}

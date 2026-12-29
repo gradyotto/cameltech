@@ -84,14 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CamelTech — Friendly AI help for Phoenix small businesses" },
-      { name: "description", content: "CamelTech helps small and growing businesses automate everyday work with AI, in plain language." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "CamelTech — Friendly AI help for Phoenix small businesses" },
-      { property: "og:description", content: "CamelTech helps small and growing businesses automate everyday work with AI, in plain language." },
+      { title: "CamelTech | Practical AI systems for service businesses" },
+      { name: "description", content: "CamelTech helps service businesses follow up, reduce manual work and build practical AI systems around the tools they already use." },
+      { name: "author", content: "CamelTech" },
+      { property: "og:title", content: "CamelTech | Practical AI systems for service businesses" },
+      { property: "og:description", content: "CamelTech helps service businesses follow up, reduce manual work and build practical AI systems around the tools they already use." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
